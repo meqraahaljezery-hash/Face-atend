@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">المقرأة الإمام الجزري</string>
+    <string name="app_name">مقرأة الإمام الجزري</string>
     <string name="app_subtitle">التحضير الذكي بالفترات والتعرف على الوجه</string>
     <string name="offline_badge">يعمل محلياً دون إنترنت</string>
 
@@ -220,7 +220,7 @@
     <string name="model_guide_specs_body">المدخل: [1, 112, 112, 3] Float32\nالتطبيع: (Pixel - 127.5) / 128.0\nالمخرج: [1, 192] Float32 (مُطبَّع L2)\nالمقارنة الافتراضية: Cosine Similarity ≥ 0.55 (قابلة للتعديل من الإعدادات)</string>
 
     <!-- Content Descriptions -->
-    <string name="cd_academy_banner">شعار وخلفية المقرأة الإمام الجزري</string>
+    <string name="cd_academy_banner">شعار وخلفية مقرأة الإمام الجزري</string>
     <string name="cd_empty_students">لا يوجد طلاب</string>
     <string name="cd_search_clear">مسح البحث</string>
     <string name="cd_delete_student">حذف الطالب</string>

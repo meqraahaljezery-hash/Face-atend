@@ -11,7 +11,7 @@ import java.security.MessageDigest
  * وحماية لوحة الإدارة برمز PIN مشفّر بـ SHA-256 (اختياري؛ يكون فارغاً للتجربة حتى يحدده المدير).
  */
 data class AdminSettings(
-    val academyName: String = "المقرأة الإمام الجزري",
+    val academyName: String = "مقرأة الإمام الجزري",
     val sessionName: String = "الحلقة الرئيسية",
     val adminName: String = "",
     val managerName: String = "",
@@ -35,8 +35,9 @@ class AdminSettingsStore(context: Context) {
     private fun readSettings(): AdminSettings {
         val pinHash = prefs.getString(KEY_ADMIN_PIN_HASH, "").orEmpty()
         return AdminSettings(
-            academyName = prefs.getString(KEY_ACADEMY_NAME, "المقرأة الإمام الجزري")
-                ?.ifBlank { "المقرأة الإمام الجزري" } ?: "المقرأة الإمام الجزري",
+            academyName = prefs.getString(KEY_ACADEMY_NAME, "مقرأة الإمام الجزري")
+                ?.let { if (it == "المقرأة الإمام الجزري" || it.isBlank()) "مقرأة الإمام الجزري" else it }
+                ?: "مقرأة الإمام الجزري",
             sessionName = prefs.getString(KEY_SESSION_NAME, "الحلقة الرئيسية")
                 ?.ifBlank { "الحلقة الرئيسية" } ?: "الحلقة الرئيسية",
             adminName = prefs.getString(KEY_ADMIN_NAME, "") ?: "",
@@ -56,7 +57,7 @@ class AdminSettingsStore(context: Context) {
     fun update(transform: (AdminSettings) -> AdminSettings) {
         val next = transform(_settings.value)
         prefs.edit()
-            .putString(KEY_ACADEMY_NAME, next.academyName.trim().ifBlank { "المقرأة الإمام الجزري" })
+            .putString(KEY_ACADEMY_NAME, next.academyName.trim().ifBlank { "مقرأة الإمام الجزري" })
             .putString(KEY_SESSION_NAME, next.sessionName.trim().ifBlank { "الحلقة الرئيسية" })
             .putString(KEY_ADMIN_NAME, next.adminName.trim())
             .putString(KEY_MANAGER_NAME, next.managerName.trim())

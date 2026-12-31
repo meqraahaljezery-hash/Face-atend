@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">المقرأة الإمام الجزري</string>
+    <string name="app_subtitle">التحضير الذكي بالفترات والتعرف على الوجه</string>
+    <string name="offline_badge">يعمل محلياً دون إنترنت</string>
+
+    <!-- Navigation -->
+    <string name="nav_students">الفترات والطلاب</string>
+    <string name="nav_attendance_log">السجل</string>
+    <string name="nav_reports_admin">الإدارة والتقارير</string>
+    <string name="nav_back">رجوع</string>
+    <string name="nav_model_info">حالة النموذج والتعليمات</string>
+
+    <!-- Periods & Check-In / Check-Out -->
+    <string name="section_periods">اختر الفترة لتسجيل الدخول أو الخروج</string>
+    <string name="action_check_in">دخول</string>
+    <string name="action_check_out">خروج</string>
+    <string name="period_time_range">الدخول: %1$s  •  الخروج: %2$s</string>
+    <string name="period_grace_badge">سماح %1$d د</string>
+    <string name="period_choose_action_title">%1$s</string>
+    <string name="period_choose_action_desc">اختر نوع التسجيل لفتح الكاميرا والتعرف التلقائي على الوجه:</string>
+    <string name="period_manage_title">إدارة الفترات الدراسية</string>
+    <string name="period_add_button">إضافة فترة</string>
+    <string name="period_edit_title">تعديل الفترة</string>
+    <string name="period_new_title">إضافة فترة جديدة</string>
+    <string name="period_name_label">اسم الفترة</string>
+    <string name="period_name_hint">مثال: فترة العصر</string>
+    <string name="period_check_in_label">وقت الدخول</string>
+    <string name="period_check_out_label">وقت الخروج</string>
+    <string name="period_delete_confirm">هل أنت متأكد من حذف الفترة "%1$s"؟</string>
+    <string name="period_empty_hint">أضف فترة واحدة على الأقل من لوحة الإدارة.</string>
+    <string name="period_saved_msg">تم حفظ الفترة "%1$s"</string>
+    <string name="period_deleted_msg">تم حذف الفترة</string>
+
+    <!-- Home / Students Screen -->
+    <string name="action_start_attendance">تحضير سريع مباشر</string>
+    <string name="action_add_student">إضافة طالب</string>
+    <string name="stat_total_students">الطلاب</string>
+    <string name="stat_present_today">حضور اليوم</string>
+    <string name="stat_late_today">متأخرون</string>
+    <string name="stat_absent_today">غائبون</string>
+    <string name="stat_attendance_rate">نسبة الحضور</string>
+    <string name="search_students_hint">ابحث بالاسم أو رقم التسجيل…</string>
+    <string name="section_registered_students">الطلاب المسجلون (اضغط لعرض الحساب)</string>
+    <string name="empty_students_title">لا يوجد طلاب مسجلون بعد</string>
+    <string name="empty_students_desc">ابدأ بإضافة طلاب الحلقة والتقاط صور وجوههم لتفعيل تسجيل الدخول والخروج التلقائي.</string>
+    <string name="empty_search_title">لا توجد نتائج مطابقة</string>
+    <string name="empty_search_desc">جرّب البحث باسم مختلف أو رقم تسجيل آخر.</string>
+    <string name="student_reg_number">رقم التسجيل: %1$s</string>
+    <string name="student_face_ready">البصمة محفوظة</string>
+    <string name="student_delete_title">حذف الطالب</string>
+    <string name="student_delete_confirm">هل أنت متأكد من حذف الطالب "%1$s" وجميع سجلات حضوره؟</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_ok">حسناً</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_retry">إعادة المحاولة</string>
+
+    <!-- Add Student Screen -->
+    <string name="add_student_title">إضافة طالب جديد</string>
+    <string name="label_student_name">اسم الطالب الكامل</string>
+    <string name="hint_student_name">مثال: عبد الله بن محمد السالم</string>
+    <string name="label_reg_number">رقم التسجيل</string>
+    <string name="hint_reg_number">مثال: JZ-104</string>
+    <string name="action_capture_face">التقاط صورة الوجه</string>
+    <string name="action_retake_face">إعادة التقاط الصورة</string>
+    <string name="action_save_student">حفظ الطالب في القاعدة</string>
+    <string name="face_captured_success">تم استخراج بصمة الوجه بنجاح (192 بُعداً)</string>
+    <string name="face_not_captured_hint">التقط صورة واضحة لوجه الطالب بإضاءة جيدة</string>
+    <string name="error_name_required">يرجى إدخال اسم الطالب</string>
+    <string name="error_reg_required">يرجى إدخال رقم التسجيل</string>
+    <string name="error_reg_duplicate">رقم التسجيل مسجل مسبقاً لطالب آخر</string>
+    <string name="error_face_required">يرجى التقاط صورة وجه الطالب أولاً</string>
+    <string name="msg_student_saved">تم حفظ الطالب "%1$s" بنجاح</string>
+    <string name="msg_student_deleted">تم حذف الطالب</string>
+
+    <!-- Student Account Detail Screen -->
+    <string name="student_account_title">حساب الطالب</string>
+    <string name="student_rank_badge">الترتيب #%1$d</string>
+    <string name="student_stat_score">الدرجة</string>
+    <string name="student_stat_attendance_pct">نسبة الحضور</string>
+    <string name="student_stat_hours">دقائق الحضور</string>
+    <string name="student_stat_precision">دقة الوصول</string>
+    <string name="student_history_title">سجل الأيام والفترات (%1$d)</string>
+    <string name="student_history_empty">لا توجد سجلات دخول أو خروج لهذا الطالب بعد.</string>
+    <string name="student_export_csv">تصدير سجل الطالب CSV</string>
+    <string name="student_check_in_time">دخول: %1$s</string>
+    <string name="student_check_out_time">خروج: %1$s</string>
+    <string name="student_not_checked_out">لم يُسجّل خروج</string>
+
+    <!-- Camera Screen -->
+    <string name="camera_enroll_title">التقاط صورة وجه الطالب</string>
+    <string name="camera_hint_place_face">ضع وجه الطالب داخل الإطار البيضاوي</string>
+    <string name="camera_hint_single_face">وجه واحد واضح — جارٍ الالتقاط السريع…</string>
+    <string name="camera_hint_single_manual">وجه واحد واضح — اضغط التقاط</string>
+    <string name="camera_hint_multiple_faces">يرجى وجود وجه واحد فقط أمام الكاميرا</string>
+    <string name="camera_hint_no_face">لم يتم اكتشاف وجه بعد</string>
+    <string name="camera_action_capture">التقاط</string>
+    <string name="camera_action_switch">تبديل الكاميرا</string>
+    <string name="camera_auto_capture_label">التقاط تلقائي سريع</string>
+    <string name="camera_permission_title">مطلوب إذن الكاميرا</string>
+    <string name="camera_permission_desc">يحتاج التطبيق إلى صلاحية الكاميرا فقط لاكتشاف الوجوه وتسجيل الحضور محلياً على جهازك دون إرسال أي صور.</string>
+    <string name="camera_permission_grant">منح إذن الكاميرا</string>
+    <string name="camera_error_no_face">لم يُكتشف أي وجه في الصورة. يرجى المحاولة بإضاءة أوضح.</string>
+    <string name="camera_error_multi_face">تم اكتشاف أكثر من وجه. يرجى تصوير طالب واحد فقط.</string>
+    <string name="camera_error_extract">تعذر استخراج متجه الوجه. يرجى إعادة المحاولة.</string>
+    <string name="camera_error_init">تعذر تشغيل الكاميرا على هذا الجهاز.</string>
+
+    <!-- Live Attendance Camera Screen -->
+    <string name="attendance_live_title">التحضير الذكي التلقائي</string>
+    <string name="attendance_mode_check_in">تسجيل دخول • %1$s</string>
+    <string name="attendance_mode_check_out">تسجيل خروج • %1$s</string>
+    <string name="attendance_status_scanning">جارٍ المسح السريع للوجه…</string>
+    <string name="attendance_status_present">حاضر</string>
+    <string name="attendance_status_late">متأخر</string>
+    <string name="attendance_status_absent">غائب</string>
+    <string name="attendance_status_unknown">غير معروف</string>
+    <string name="attendance_threshold_dynamic">عتبة التطابق التلقائي: %1$d%%</string>
+    <string name="attendance_session_count">تم تحضيرهم اليوم: %1$d</string>
+    <string name="attendance_no_students_warning">لا يوجد طلاب مسجلون للمقارنة. أضف طلاباً أولاً.</string>
+    <string name="attendance_just_marked">حاضر — تم تسجيل %1$s</string>
+    <string name="attendance_check_in_confirmed">حاضر! تم تسجيل دخول %1$s</string>
+    <string name="attendance_check_out_confirmed">تم تسجيل خروج %1$s بنجاح</string>
+    <string name="attendance_already_done_in">تم تسجيل دخولك مسبقاً في هذه الفترة</string>
+    <string name="attendance_already_done_out">تم تسجيل خروجك مسبقاً في هذه الفترة</string>
+    <string name="attendance_not_checked_in_yet">عذراً، لم يتم تسجيل دخول %1$s في هذه الفترة بعد</string>
+    <string name="attendance_no_match_title">عذراً لم تطابق بصمة الوجه</string>
+    <string name="attendance_no_match_desc">يرجى النظر مباشرة للكاميرا في إضاءة جيدة ثم المحاولة مجدداً.</string>
+    <string name="attendance_auto_closing">سيتم إغلاق الكاميرا تلقائياً…</string>
+    <string name="attendance_late_badge">متأخر %1$d د</string>
+    <string name="attendance_match_percent">%1$d%%</string>
+
+    <!-- Attendance Log Screen -->
+    <string name="log_title">سجل الدخول والخروج</string>
+    <string name="log_filter_today">اليوم</string>
+    <string name="log_filter_late">المتأخرون</string>
+    <string name="log_filter_absent">الغائبون</string>
+    <string name="log_filter_all">الكل</string>
+    <string name="log_export_csv">تصدير CSV</string>
+    <string name="log_export_md">تصدير Markdown</string>
+    <string name="log_share_quick">إرسال للمدير</string>
+    <string name="log_export_success">تم حفظ الملف بنجاح</string>
+    <string name="log_export_empty">لا توجد سجلات لتصديرها</string>
+    <string name="log_export_failed">تعذر حفظ الملف</string>
+    <string name="log_empty_title">لا توجد سجلات مطابقة</string>
+    <string name="log_empty_desc">ستظهر هنا أوقات الدخول والخروج بالساعة والدقيقة والثانية وحالة التأخر.</string>
+    <string name="log_clear_today">مسح سجلات اليوم</string>
+    <string name="log_clear_confirm">هل أنت متأكد من حذف سجلات حضور اليوم؟</string>
+    <string name="log_csv_header">الترتيب,الاسم,رقم التسجيل,الفترة,التاريخ,وقت الدخول (س:د:ث),وقت الخروج (س:د:ث),المدة (دقائق),فرق الوقت بالثانية,نسبة التطابق,الدرجة,الحالة,دقائق التأخر</string>
+    <string name="log_records_count">إجمالي العناصر: %1$d</string>
+    <string name="log_all_present_title">ما شاء الله! لا يوجد غائبون اليوم</string>
+    <string name="log_all_present_desc">جميع الطلاب المسجلين تم تحضيرهم بنجاح في هذه الجلسة.</string>
+
+    <!-- Admin PIN Gate -->
+    <string name="pin_lock_title">لوحة الإدارة محمية</string>
+    <string name="pin_lock_subtitle">أدخل رمز PIN الخاص بالمدير للمتابعة</string>
+    <string name="pin_wrong_error">رمز PIN غير صحيح، حاول مرة أخرى</string>
+    <string name="pin_setup_banner_title">تأمين الإدارة برمز PIN (اختياري)</string>
+    <string name="pin_setup_banner_desc">التطبيق مفتوح الآن للتجربة. يمكنك تعيين رمز PIN لحماية إعدادات الفترات والتقارير.</string>
+    <string name="pin_set_button">تعيين رمز PIN</string>
+    <string name="pin_change_button">تغيير الرمز</string>
+    <string name="pin_remove_button">إلغاء القفل</string>
+    <string name="pin_lock_now">قفل الإدارة</string>
+    <string name="pin_dialog_title">تعيين رمز PIN للإدارة</string>
+    <string name="pin_dialog_hint">أدخل 4 إلى 6 أرقام</string>
+    <string name="pin_dialog_error">يجب أن يكون الرمز من 4 إلى 6 أرقام</string>
+    <string name="pin_saved_msg">تم تفعيل رمز PIN للإدارة بنجاح</string>
+    <string name="pin_removed_msg">تم إلغاء رمز PIN — الإدارة مفتوحة للتجربة</string>
+
+    <!-- Reports & Admin Screen -->
+    <string name="reports_title">الإدارة والتقارير والترتيب</string>
+    <string name="reports_subtitle">إدارة الفترات، ترتيب الطلاب بالثانية، وإرسال التقارير للمدير</string>
+    <string name="reports_summary_card_title">تقرير حضور اليوم</string>
+    <string name="reports_on_time">في الوقت</string>
+    <string name="reports_late">متأخرون</string>
+    <string name="reports_absent">غائبون</string>
+    <string name="reports_avg_accuracy">متوسط الدقة</string>
+    <string name="leaderboard_title">🏆 لوحة ترتيب الطلاب (بالدرجة والثانية)</string>
+    <string name="leaderboard_empty">سجّل دخول الطلاب لعرض الترتيب التفصيلي والنسب المئوية.</string>
+    <string name="reports_send_section_title">إرسال واستخراج التقارير</string>
+    <string name="report_send_email">بريد المدير</string>
+    <string name="report_share_manager">واتساب / مشاركة</string>
+    <string name="report_send_csv_manager">CSV (إكسل)</string>
+    <string name="report_send_markdown">تقرير Markdown</string>
+    <string name="report_copy_text">نسخ التقرير</string>
+    <string name="report_copied_success">تم نسخ التقرير الكامل بنجاح</string>
+    <string name="report_no_app_error">لا يوجد تطبيق مناسب على الجهاز لإرسال التقرير</string>
+    <string name="report_preview_title">معاينة التقرير</string>
+    <string name="report_email_subject">تقرير حضور %1$s (%2$s)</string>
+    <string name="report_absent_list_title">الغائبون اليوم (%1$d)</string>
+
+    <string name="admin_settings_title">بيانات الإداري والمدير</string>
+    <string name="label_academy_name">اسم المقرأة / المدرسة</string>
+    <string name="label_session_name">اسم الحلقة / الحصة</string>
+    <string name="label_admin_name">اسم المشرف / المحفظ</string>
+    <string name="label_manager_name">اسم المدير</string>
+    <string name="label_manager_email">بريد المدير الإلكتروني</string>
+    <string name="label_manager_phone">رقم جوال المدير (اختياري)</string>
+    <string name="admin_settings_saved">تم حفظ بيانات الإداري وإعدادات التحضير</string>
+    <string name="smart_settings_title">إعدادات التحضير الذكي</string>
+    <string name="label_threshold_slider">نسبة التطابق التلقائي: %1$d%%</string>
+    <string name="label_threshold_hint">الافتراضي 55% لسرعة التحضير حتى مع تغيّر الإضاءة والزاوية</string>
+    <string name="label_auto_capture_toggle">التقاط تلقائي سريع عند إضافة طالب</string>
+    <string name="label_sound_feedback_toggle">تنبيه صوتي واهتزاز عند التحضير</string>
+    <string name="label_hour">الساعة</string>
+    <string name="label_minute">الدقيقة</string>
+    <string name="label_grace_minutes">دقائق السماح</string>
+
+    <!-- Model Status & Setup Guide -->
+    <string name="model_status_ready_title">نموذج MobileFaceNet جاهز</string>
+    <string name="model_status_missing_title">ملف النموذج غير موجود في assets</string>
+    <string name="model_guide_button">عرض خطوات التثبيت</string>
+    <string name="model_guide_sheet_title">إعداد نموذج التعرف على الوجه</string>
+    <string name="model_guide_step_1">1. نزّل نموذج MobileFaceNet بصيغة TFLite (بُعد الخرج 192، مدخل 112×112 RGB).</string>
+    <string name="model_guide_step_2">2. أعد تسمية الملف إلى: mobilefacenet.tflite</string>
+    <string name="model_guide_step_3">3. أنشئ المجلد app/src/main/assets/ وضع الملف داخله.</string>
+    <string name="model_guide_step_4">4. أعد بناء التطبيق في Android Studio (Build &gt; Rebuild Project)؛ سيُحمَّل النموذج تلقائياً دون إنترنت.</string>
+    <string name="model_guide_specs_title">مواصفات النموذج المطلوبة</string>
+    <string name="model_guide_specs_body">المدخل: [1, 112, 112, 3] Float32\nالتطبيع: (Pixel - 127.5) / 128.0\nالمخرج: [1, 192] Float32 (مُطبَّع L2)\nالمقارنة الافتراضية: Cosine Similarity ≥ 0.55 (قابلة للتعديل من الإعدادات)</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_academy_banner">شعار وخلفية المقرأة الإمام الجزري</string>
+    <string name="cd_empty_students">لا يوجد طلاب</string>
+    <string name="cd_search_clear">مسح البحث</string>
+    <string name="cd_delete_student">حذف الطالب</string>
+    <string name="cd_captured_face">معاينة وجه الطالب الملتقط</string>
+    <string name="cd_edit_period">تعديل الفترة</string>
+    <string name="cd_delete_period">حذف الفترة</string>
+    <string name="cd_pin_backspace">مسح الرقم الأخير</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "المقرأة الإمام الجزري",
+  "description": "تطبيق أندرويد لتسجيل حضور طلاب المقرأة بالتعرف على الوجه محلياً دون الحاجة إلى اتصال بالإنترنت.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

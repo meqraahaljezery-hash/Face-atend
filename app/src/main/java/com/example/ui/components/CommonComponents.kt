@@ -192,7 +192,7 @@ fun StudentAvatar(
         .take(2)
         .map { it.first() }
         .joinToString(" ")
-        .ifEmpty { "ط" }
+        .ifEmpty { "?" }
 
     Box(modifier = modifier.size(50.dp)) {
         Box(

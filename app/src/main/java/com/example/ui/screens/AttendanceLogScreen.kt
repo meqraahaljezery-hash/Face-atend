@@ -58,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import com.example.core.i18n.LocaleManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -262,10 +263,20 @@ private fun AttendanceRecordCard(record: AttendanceEntity, showFullDate: Boolean
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(record.studentName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(record.periodName.ifBlank { record.sessionName }, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    Text(
+                        LocaleManager.localizedPeriodName(context, record.periodName.ifBlank { record.sessionName }),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
                 Surface(color = accentColor.copy(alpha = 0.14f), shape = RoundedCornerShape(50)) {
-                    val statusLabel = if (record.lateMinutes > 0) stringResource(R.string.attendance_late_badge, record.lateMinutes) else record.status
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    val statusLabel = if (record.lateMinutes > 0) {
+                        stringResource(R.string.attendance_late_badge, record.lateMinutes)
+                    } else {
+                        LocaleManager.localizedStatus(context, record.status)
+                    }
                     Text(statusLabel, style = MaterialTheme.typography.labelMedium, color = accentColor, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp))
                 }
             }
@@ -284,7 +295,7 @@ private fun AttendanceRecordCard(record: AttendanceEntity, showFullDate: Boolean
                     Icon(Icons.Rounded.Schedule, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(13.dp))
                     Text(AttendanceRepository.formatDelaySecondsShort(record.checkInDelaySeconds), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text("$percent% • ${record.workedMinutes} د", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("$percent% • ${record.workedMinutes}m", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

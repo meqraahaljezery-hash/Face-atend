@@ -7,6 +7,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.dp
 
 private val LightColorScheme = lightColorScheme(
@@ -22,17 +23,17 @@ private val LightColorScheme = lightColorScheme(
     onTertiary = OnSageTertiary,
     tertiaryContainer = SageContainer,
     onTertiaryContainer = OnSageContainer,
-    background = CreamBackground,
-    onBackground = OnCreamInk,
-    surface = CreamSurface,
-    onSurface = OnCreamInk,
-    surfaceVariant = SurfaceVariantCream,
+    background = LightBackground,
+    onBackground = OnLightInk,
+    surface = CrispWhiteSurface,
+    onSurface = OnLightInk,
+    surfaceVariant = SurfaceVariantLightGray,
     onSurfaceVariant = OnSurfaceVariantMuted,
-    surfaceContainerLowest = CreamBackground,
+    surfaceContainerLowest = CrispWhiteSurface,
     surfaceContainerLow = SurfaceContainerLow,
     surfaceContainer = SurfaceContainer,
     surfaceContainerHigh = SurfaceContainerHigh,
-    surfaceContainerHighest = SurfaceVariantCream,
+    surfaceContainerHighest = SurfaceVariantLightGray,
     outline = OutlineSubtle,
     outlineVariant = OutlineSoft,
     error = ErrorCrimson,
@@ -71,7 +72,7 @@ private val DarkColorScheme = darkColorScheme(
     onError = OnErrorContainerSoft
 )
 
-private val AlJazaariShapes = Shapes(
+private val FaceTrackShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(16.dp),
@@ -80,16 +81,24 @@ private val AlJazaariShapes = Shapes(
 )
 
 @Composable
-fun AlJazaariTheme(
+fun FaceTrackTheme(
+    languageCode: String = "am",
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val typography = remember(languageCode) { buildTypographyForLanguage(languageCode) }
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = AlJazaariTypography,
-        shapes = AlJazaariShapes,
+        typography = typography,
+        shapes = FaceTrackShapes,
         content = content
     )
 }
+
+@Composable
+fun AlJazaariTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
+) = FaceTrackTheme(languageCode = "am", darkTheme = darkTheme, content = content)

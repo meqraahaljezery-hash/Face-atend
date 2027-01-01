@@ -74,6 +74,10 @@ import com.example.data.local.PeriodEntity
 import com.example.data.local.StudentEntity
 import com.example.data.repository.AttendanceAction
 import com.example.data.repository.AttendanceRepository
+import androidx.compose.ui.platform.LocalContext
+import com.example.core.i18n.AppLanguage
+import com.example.core.i18n.LocaleManager
+import com.example.ui.components.LanguageChipButton
 import com.example.ui.components.ModelStatusBanner
 import com.example.ui.components.StatMetricCard
 import com.example.ui.components.StudentRowCard
@@ -86,6 +90,8 @@ import com.example.viewmodel.MainUiState
 @Composable
 fun HomeScreen(
     uiState: MainUiState,
+    activeLanguage: AppLanguage,
+    onOpenLanguagePicker: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onPeriodActionSelected: (PeriodEntity, AttendanceAction) -> Unit,
     onStudentClick: (StudentEntity) -> Unit,
@@ -116,7 +122,12 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item(key = "hero_banner") {
-                AcademyHeroBanner(onOpenModelGuide = onOpenModelGuide)
+                AcademyHeroBanner(
+                    organizationName = uiState.adminSettings.academyName,
+                    activeLanguage = activeLanguage,
+                    onOpenLanguagePicker = onOpenLanguagePicker,
+                    onOpenModelGuide = onOpenModelGuide
+                )
             }
 
             if (!uiState.isModelAvailable) {
@@ -358,8 +369,10 @@ fun HomeScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
+                val context = LocalContext.current
+                val displayPeriodName = LocaleManager.localizedPeriodName(context, period.name)
                 Text(
-                    text = stringResource(R.string.period_choose_action_title, period.name),
+                    text = stringResource(R.string.period_choose_action_title, displayPeriodName),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -512,8 +525,9 @@ private fun PeriodSelectionCard(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                val periodContext = LocalContext.current
                 Text(
-                    text = period.name,
+                    text = LocaleManager.localizedPeriodName(periodContext, period.name),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -570,7 +584,12 @@ private fun PeriodSelectionCard(
 }
 
 @Composable
-private fun AcademyHeroBanner(onOpenModelGuide: () -> Unit) {
+private fun AcademyHeroBanner(
+    organizationName: String,
+    activeLanguage: AppLanguage,
+    onOpenLanguagePicker: () -> Unit,
+    onOpenModelGuide: () -> Unit
+) {
     val previewPainter = if (LocalInspectionMode.current) {
         painterResource(R.drawable.img_academy_banner)
     } else {
@@ -586,7 +605,7 @@ private fun AcademyHeroBanner(onOpenModelGuide: () -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(166.dp)
+                .height(176.dp)
         ) {
             AsyncImage(
                 model = R.drawable.img_academy_banner,
@@ -602,34 +621,43 @@ private fun AcademyHeroBanner(onOpenModelGuide: () -> Unit) {
                     .background(
                         Brush.horizontalGradient(
                             colors = listOf(
-                                EmeraldDark.copy(alpha = 0.25f),
+                                EmeraldDark.copy(alpha = 0.88f),
                                 EmeraldDark.copy(alpha = 0.72f),
-                                EmeraldDark.copy(alpha = 0.88f)
+                                EmeraldDark.copy(alpha = 0.45f)
                             )
                         )
                     )
             )
-            IconButton(
-                onClick = onOpenModelGuide,
+            Row(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(6.dp)
-                    .testTag("model_info_icon_button")
+                    .padding(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Tune,
-                    contentDescription = stringResource(R.string.nav_model_info),
-                    tint = Color(0xFFF6E7C1)
+                LanguageChipButton(
+                    currentLanguage = activeLanguage,
+                    onClick = onOpenLanguagePicker
                 )
+                IconButton(
+                    onClick = onOpenModelGuide,
+                    modifier = Modifier.testTag("model_info_icon_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Tune,
+                        contentDescription = stringResource(R.string.nav_model_info),
+                        tint = Color(0xFFF5EBD0)
+                    )
+                }
             }
             Column(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .padding(horizontal = 20.dp, vertical = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Surface(
-                    color = Color(0xFFC89B3C).copy(alpha = 0.24f),
+                    color = Color(0xFFD4AF5A).copy(alpha = 0.24f),
                     shape = RoundedCornerShape(50)
                 ) {
                     Row(
@@ -640,26 +668,30 @@ private fun AcademyHeroBanner(onOpenModelGuide: () -> Unit) {
                         Icon(
                             imageVector = Icons.Rounded.OfflinePin,
                             contentDescription = null,
-                            tint = Color(0xFFF5D88A),
+                            tint = Color(0xFFF5EBD0),
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = stringResource(R.string.offline_badge),
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFFFFF4D6)
+                            color = Color(0xFFFFF7E0)
                         )
                     }
                 }
                 Text(
-                    text = stringResource(R.string.app_name),
+                    text = organizationName.ifBlank { stringResource(R.string.app_name) },
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = stringResource(R.string.app_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.86f)
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.88f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

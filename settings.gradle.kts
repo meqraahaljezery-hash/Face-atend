@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "AlJazaariAttendance"
+rootProject.name = "FaceTrackPro"
 
 include(":app")

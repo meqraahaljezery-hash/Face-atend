@@ -148,7 +148,7 @@ fun StudentDetailScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = student.name.trim().firstOrNull()?.toString() ?: "ط",
+                                    text = student.name.trim().firstOrNull()?.toString() ?: "?",
                                     style = MaterialTheme.typography.headlineMedium,
                                     color = MaterialTheme.colorScheme.onPrimary,
                                     fontWeight = FontWeight.Bold
@@ -347,13 +347,23 @@ private fun MiniStatBox(label: String, value: String, modifier: Modifier = Modif
 
 @Composable
 private fun StudentHistoryRow(record: AttendanceEntity) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val dateStr = remember(record.checkInTimestamp) {
-        SimpleDateFormat("yyyy/MM/dd", Locale.forLanguageTag("ar")).format(Date(record.checkInTimestamp))
+        SimpleDateFormat("yyyy/MM/dd", Locale.getDefault()).format(Date(record.checkInTimestamp))
     }
     val inStr = AttendanceRepository.formatDisplayTimeWithSeconds(record.checkInTimestamp)
     val outStr = record.checkOutTimestamp?.let { AttendanceRepository.formatDisplayTimeWithSeconds(it) }
         ?: stringResource(R.string.student_not_checked_out)
     val accent = if (record.isLate) WarningAmber else SuccessEmerald
+    val displayPeriod = com.example.core.i18n.LocaleManager.localizedPeriodName(
+        context,
+        record.periodName.ifBlank { record.sessionName }
+    )
+    val statusLabel = if (record.lateMinutes > 0) {
+        stringResource(R.string.attendance_late_badge, record.lateMinutes)
+    } else {
+        com.example.core.i18n.LocaleManager.localizedStatus(context, record.status)
+    }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -373,13 +383,13 @@ private fun StudentHistoryRow(record: AttendanceEntity) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${record.periodName.ifBlank { record.sessionName }} • $dateStr",
+                    text = "$displayPeriod • $dateStr",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold
                 )
                 Surface(color = accent.copy(alpha = 0.14f), shape = RoundedCornerShape(50)) {
                     Text(
-                        text = if (record.lateMinutes > 0) stringResource(R.string.attendance_late_badge, record.lateMinutes) else record.status,
+                        text = statusLabel,
                         style = MaterialTheme.typography.labelSmall,
                         color = accent,
                         fontWeight = FontWeight.Bold,
@@ -413,7 +423,7 @@ private fun StudentHistoryRow(record: AttendanceEntity) {
                     )
                 }
                 Text(
-                    text = "${(record.similarityScore * 100f).toInt()}% • ${record.workedMinutes} د",
+                    text = "${(record.similarityScore * 100f).toInt()}% • ${record.workedMinutes}m",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

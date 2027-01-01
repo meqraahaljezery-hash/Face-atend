@@ -60,14 +60,17 @@ data class AttendanceEntity(
     val score: Double = 100.0
 ) {
     val isLate: Boolean
-        get() = lateMinutes > 0 || status == STATUS_LATE
+        get() = lateMinutes > 0 || status == STATUS_LATE || status == "متأخر"
 
     val hasCheckedOut: Boolean
         get() = checkOutTimestamp != null
 
     companion object {
-        const val STATUS_PRESENT = "حاضر"
-        const val STATUS_LATE = "متأخر"
-        const val STATUS_ABSENT = "غائب"
+        const val STATUS_PRESENT = "PRESENT"
+        const val STATUS_LATE = "LATE"
+        const val STATUS_ABSENT = "ABSENT"
+        const val STATUS_EARLY_DEPARTURE = "EARLY_DEPARTURE"
+        const val STATUS_ON_LEAVE = "ON_LEAVE"
+        const val STATUS_EXCUSED = "EXCUSED"
     }
 }

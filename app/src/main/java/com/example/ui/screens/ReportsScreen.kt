@@ -85,7 +85,10 @@ import com.example.data.local.AdminSettings
 import com.example.data.local.PeriodEntity
 import com.example.data.local.StudentEntity
 import com.example.data.repository.AttendanceRepository
+import com.example.core.i18n.AppLanguage
+import com.example.core.i18n.LocaleManager
 import com.example.ui.components.AdminPinLockView
+import com.example.ui.components.LanguageSelectorCard
 import com.example.ui.components.PeriodEditorDialog
 import com.example.ui.components.ReportShareHelper
 import com.example.ui.components.SetAdminPinDialog
@@ -99,6 +102,8 @@ import kotlin.math.roundToInt
 @Composable
 fun ReportsScreen(
     uiState: MainUiState,
+    activeLanguage: AppLanguage,
+    onLanguageSelected: (AppLanguage) -> Unit,
     onVerifyPin: (String) -> Boolean,
     onSetPin: (String) -> Unit,
     onClearPin: () -> Unit,
@@ -518,6 +523,25 @@ fun ReportsScreen(
                             }
                         }
                     }
+                }
+            }
+
+            // Language Settings Card (Active UI + Organization Default)
+            item(key = "language_settings_card") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    LanguageSelectorCard(
+                        title = stringResource(R.string.language_picker_title),
+                        selectedLanguage = activeLanguage,
+                        onSelect = onLanguageSelected
+                    )
+                    LanguageSelectorCard(
+                        title = stringResource(R.string.org_default_language_label),
+                        selectedLanguage = AppLanguage.fromCode(settings.defaultLanguageCode),
+                        onSelect = { orgLang ->
+                            LocaleManager.setOrgDefaultLanguage(context, orgLang)
+                            onSaveSettings(settings.copy(defaultLanguageCode = orgLang.code))
+                        }
+                    )
                 }
             }
 

@@ -1,6 +1,6 @@
 {
-  "name": "مقرأة الإمام الجزري",
-  "description": "تطبيق أندرويد لتسجيل حضور طلاب المقرأة بالتعرف على الوجه محلياً دون الحاجة إلى اتصال بالإنترنت.",
+  "name": "FaceTrack Pro",
+  "description": "Smart Face Attendance & Management System — offline-first biometric attendance for academies, schools, universities, companies, and centers in Amharic, Arabic, and English.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

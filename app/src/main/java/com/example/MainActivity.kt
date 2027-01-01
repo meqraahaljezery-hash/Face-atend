@@ -61,19 +61,40 @@ import com.example.ui.screens.CameraScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.ReportsScreen
 import com.example.ui.screens.StudentDetailScreen
-import com.example.ui.theme.AlJazaariTheme
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
+import com.example.core.i18n.AppLanguage
+import com.example.core.i18n.LocaleManager
+import com.example.ui.components.LanguagePickerDialog
+import com.example.ui.theme.FaceTrackTheme
 import com.example.viewmodel.StudentViewModel
 import com.example.viewmodel.UiMessage
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        val wrapped = LocaleManager.wrapContext(newBase)
+        super.attachBaseContext(wrapped)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                AlJazaariTheme {
-                    AlJazaariApp()
+            val context = LocalContext.current
+            val activeLanguage = remember { LocaleManager.getSelectedLanguage(context) }
+            val layoutDirection = if (activeLanguage.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+                FaceTrackTheme(languageCode = activeLanguage.code) {
+                    FaceTrackApp(
+                        activeLanguage = activeLanguage,
+                        onLanguageSelected = { newLang ->
+                            if (newLang != activeLanguage) {
+                                LocaleManager.setSelectedLanguage(this@MainActivity, newLang)
+                                recreate()
+                            }
+                        }
+                    )
                 }
             }
         }
@@ -81,7 +102,9 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun AlJazaariApp(
+private fun FaceTrackApp(
+    activeLanguage: AppLanguage,
+    onLanguageSelected: (AppLanguage) -> Unit,
     viewModel: StudentViewModel = viewModel()
 ) {
     val navController = rememberNavController()
@@ -97,6 +120,7 @@ private fun AlJazaariApp(
 
     val snackbarHostState = remember { SnackbarHostState() }
     var showModelGuideSheet by remember { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.uiMessages.collect { message ->
@@ -210,6 +234,8 @@ private fun AlJazaariApp(
                         composable(Routes.STUDENTS) {
                             HomeScreen(
                                 uiState = uiState,
+                                activeLanguage = activeLanguage,
+                                onOpenLanguagePicker = { showLanguageDialog = true },
                                 onSearchQueryChange = viewModel::updateStudentSearchQuery,
                                 onPeriodActionSelected = { period, action ->
                                     viewModel.preparePeriodScan(period, action)
@@ -239,6 +265,8 @@ private fun AlJazaariApp(
                         composable(Routes.REPORTS_ADMIN) {
                             ReportsScreen(
                                 uiState = uiState,
+                                activeLanguage = activeLanguage,
+                                onLanguageSelected = onLanguageSelected,
                                 onVerifyPin = viewModel::verifyAndUnlockAdmin,
                                 onSetPin = viewModel::setAdminPin,
                                 onClearPin = viewModel::clearAdminPin,
@@ -340,6 +368,17 @@ private fun AlJazaariApp(
         ModelSetupBottomSheet(
             isModelAvailable = uiState.isModelAvailable,
             onDismiss = { showModelGuideSheet = false }
+        )
+    }
+
+    if (showLanguageDialog) {
+        LanguagePickerDialog(
+            currentLanguage = activeLanguage,
+            onLanguageSelected = { selected ->
+                showLanguageDialog = false
+                onLanguageSelected(selected)
+            },
+            onDismiss = { showLanguageDialog = false }
         )
     }
 }

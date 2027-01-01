@@ -302,14 +302,19 @@ class AttendanceRepository(
         sb.append('\uFEFF')
 
         if (settings != null) {
-            sb.append("المقرأة,").append(escapeCsv(settings.academyName)).append('\n')
+            val lang = Locale.getDefault().language
+            val orgLbl = when (lang) { "ar" -> "المؤسسة"; "am" -> "ተቋም"; else -> "Organization" }
+            val supLbl = when (lang) { "ar" -> "المشرف الإداري"; "am" -> "ተቆጣጣሪ"; else -> "Supervisor" }
+            val mgrLbl = when (lang) { "ar" -> "المدير"; "am" -> "አስተዳዳሪ"; else -> "Manager" }
+            val thrLbl = when (lang) { "ar" -> "عتبة المطابقة"; "am" -> "የማመሳሰያ ገደብ"; else -> "Match Threshold" }
+            sb.append(orgLbl).append(',').append(escapeCsv(settings.academyName)).append('\n')
             if (settings.adminName.isNotBlank()) {
-                sb.append("المشرف الإداري,").append(escapeCsv(settings.adminName)).append('\n')
+                sb.append(supLbl).append(',').append(escapeCsv(settings.adminName)).append('\n')
             }
             if (settings.managerName.isNotBlank()) {
-                sb.append("المدير,").append(escapeCsv(settings.managerName)).append('\n')
+                sb.append(mgrLbl).append(',').append(escapeCsv(settings.managerName)).append('\n')
             }
-            sb.append("عتبة المطابقة,").append("${(settings.matchThreshold * 100f).toInt()}%").append('\n')
+            sb.append(thrLbl).append(',').append("${(settings.matchThreshold * 100f).toInt()}%").append('\n')
             sb.append('\n')
         }
 
@@ -364,7 +369,7 @@ class AttendanceRepository(
     }
 
     /**
-     * تصدير تقرير Markdown منظم (.md) يضم ترتيب الطلاب بدقة الثانية + سجلات الدخول والخروج.
+     * Generates a localized Markdown report (.md) with rankings by second and detailed check-in/out logs.
      */
     fun buildMarkdownReport(
         settings: AdminSettings,
@@ -372,27 +377,51 @@ class AttendanceRepository(
         records: List<AttendanceEntity>,
         absentStudents: List<StudentEntity>
     ): String {
-        val dateDisplay = SimpleDateFormat("EEEE yyyy/MM/dd", Locale.forLanguageTag("ar")).format(Date())
+        val locale = Locale.getDefault()
+        val lang = locale.language
+        val dateDisplay = SimpleDateFormat("EEEE yyyy/MM/dd", locale).format(Date())
         val timeFmt = SimpleDateFormat("HH:mm:ss", Locale.US)
 
         return buildString {
-            appendLine("# تقرير الحضور والترتيب — ${settings.academyName}")
+            when (lang) {
+                "ar" -> appendLine("# تقرير الحضور والترتيب — ${settings.academyName}")
+                "am" -> appendLine("# የመገኘት እና የደረጃ ሪፖርት — ${settings.academyName}")
+                else -> appendLine("# Attendance & Ranking Report — ${settings.academyName}")
+            }
             appendLine()
-            appendLine("- **التاريخ:** $dateDisplay")
-            if (settings.managerName.isNotBlank()) appendLine("- **المدير:** ${settings.managerName}")
-            if (settings.adminName.isNotBlank()) appendLine("- **المشرف:** ${settings.adminName}")
-            appendLine("- **عتبة المطابقة:** ${(settings.matchThreshold * 100f).toInt()}%")
+            val lblDate = when (lang) { "ar" -> "التاريخ"; "am" -> "ቀን"; else -> "Date" }
+            val lblMgr = when (lang) { "ar" -> "المدير"; "am" -> "አስተዳዳሪ"; else -> "Manager" }
+            val lblSup = when (lang) { "ar" -> "المشرف"; "am" -> "ተቆጣጣሪ"; else -> "Supervisor" }
+            val lblThr = when (lang) { "ar" -> "عتبة المطابقة"; "am" -> "የማመሳሰያ ገደብ"; else -> "Match Threshold" }
+            appendLine("- **$lblDate:** $dateDisplay")
+            if (settings.managerName.isNotBlank()) appendLine("- **$lblMgr:** ${settings.managerName}")
+            if (settings.adminName.isNotBlank()) appendLine("- **$lblSup:** ${settings.adminName}")
+            appendLine("- **$lblThr:** ${(settings.matchThreshold * 100f).toInt()}%")
             appendLine()
 
-            appendLine("## 🏆 ترتيب الطلاب (مع التفريق بالثانية)")
-            appendLine()
-            appendLine("| الترتيب | الاسم | رقم التسجيل | الحضور % | متوسط فرق الوصول | الدرجة |")
+            when (lang) {
+                "ar" -> {
+                    appendLine("## ترتيب الأفراد (مع التفريق بالثانية)")
+                    appendLine()
+                    appendLine("| الترتيب | الاسم | رقم التسجيل | الحضور % | متوسط فرق الوصول | الدرجة |")
+                }
+                "am" -> {
+                    appendLine("## የአባላት ደረጃ (በሰከንድ ልዩነት)")
+                    appendLine()
+                    appendLine("| ደረጃ | ስም | መለያ ቁጥር | መገኘት % | አማካይ ልዩነት | ውጤት |")
+                }
+                else -> {
+                    appendLine("## Rankings (Exact Seconds Tie-Break)")
+                    appendLine()
+                    appendLine("| Rank | Name | ID | Attendance % | Avg Arrival Diff | Score |")
+                }
+            }
             appendLine("| :---: | :--- | :---: | :---: | :---: | :---: |")
             rankings.forEach { r ->
                 val delayLabel = if (r.avgDelaySeconds == Double.MAX_VALUE) {
                     "—"
                 } else {
-                    formatDelaySecondsShort(r.avgDelaySeconds.toLong())
+                    formatDelaySecondsShort(r.avgDelaySeconds.toLong(), lang)
                 }
                 appendLine(
                     "| ${r.rank} | ${r.student.name} | ${r.student.registrationNumber} | " +
@@ -402,9 +431,23 @@ class AttendanceRepository(
             }
             appendLine()
 
-            appendLine("## 🕒 سجلات الدخول والخروج التفصيلية")
-            appendLine()
-            appendLine("| الاسم | الفترة | التاريخ | الدخول | الخروج | المدة (د) | الحالة | التطابق |")
+            when (lang) {
+                "ar" -> {
+                    appendLine("## سجلات الدخول والخروج التفصيلية")
+                    appendLine()
+                    appendLine("| الاسم | الفترة | التاريخ | الدخول | الخروج | المدة (د) | الحالة | التطابق |")
+                }
+                "am" -> {
+                    appendLine("## ዝርዝር የመግቢያ እና መውጫ መዝገቦች")
+                    appendLine()
+                    appendLine("| ስም | ፈረቃ | ቀን | መግቢያ | መውጫ | ቆይታ (ደ) | ሁኔታ | ተዛማጅ |")
+                }
+                else -> {
+                    appendLine("## Detailed Check-In / Check-Out Logs")
+                    appendLine()
+                    appendLine("| Name | Shift | Date | Check-In | Check-Out | Min | Status | Match |")
+                }
+            }
             appendLine("| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
             records.forEach { r ->
                 val d = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(r.checkInTimestamp))
@@ -416,7 +459,12 @@ class AttendanceRepository(
 
             if (absentStudents.isNotEmpty()) {
                 appendLine()
-                appendLine("## ❌ الغائبون اليوم (${absentStudents.size})")
+                val absTitle = when (lang) {
+                    "ar" -> "## الغائبون اليوم (${absentStudents.size})"
+                    "am" -> "## ዛሬ የቀሩ (${absentStudents.size})"
+                    else -> "## Absent Today (${absentStudents.size})"
+                }
+                appendLine(absTitle)
                 appendLine()
                 absentStudents.forEachIndexed { idx, s ->
                     appendLine("${idx + 1}. ${s.name} (`${s.registrationNumber}`)")
@@ -431,7 +479,9 @@ class AttendanceRepository(
         allStudents: List<StudentEntity>,
         todayRecords: List<AttendanceEntity>
     ): String {
-        val dateDisplay = SimpleDateFormat("EEEE yyyy/MM/dd", Locale.forLanguageTag("ar")).format(Date())
+        val locale = Locale.getDefault()
+        val lang = locale.language
+        val dateDisplay = SimpleDateFormat("EEEE yyyy/MM/dd", locale).format(Date())
         val generatedTime = formatDisplayTimeWithSeconds(System.currentTimeMillis())
         val presentIds = todayRecords.map { it.studentId }.toSet()
         val onTimeRecords = todayRecords.filter { !it.isLate }.sortedBy { it.checkInTimestamp }
@@ -442,51 +492,110 @@ class AttendanceRepository(
         }
 
         return buildString {
-            appendLine("📊 التقرير اليومي للحضور — ${settings.academyName}")
-            appendLine("━━━━━━━━━━━━━━━━━━━━")
-            appendLine("📅 التاريخ: $dateDisplay")
-            appendLine("⏰ وقت الإصدار: $generatedTime")
-            if (settings.managerName.isNotBlank()) appendLine("👤 المدير: ${settings.managerName}")
-            if (settings.adminName.isNotBlank()) appendLine("📝 المشرف: ${settings.adminName}")
-            appendLine("🎯 عتبة التطابق التلقائي: ${(settings.matchThreshold * 100f).toInt()}%")
-            appendLine()
-            appendLine("📈 الملخص:")
-            appendLine("• إجمالي الطلاب: ${allStudents.size}")
-            appendLine("• الحاضرون في الوقت: ${onTimeRecords.size}")
-            appendLine("• المتأخرون: ${lateRecords.size}")
-            appendLine("• الغائبون: ${absentStudents.size}")
-            appendLine("• نسبة الحضور: $rate%")
+            when (lang) {
+                "ar" -> {
+                    appendLine("التقرير اليومي للحضور — ${settings.academyName}")
+                    appendLine("━━━━━━━━━━━━━━━━━━━━")
+                    appendLine("التاريخ: $dateDisplay")
+                    appendLine("وقت الإصدار: $generatedTime")
+                    if (settings.managerName.isNotBlank()) appendLine("المدير: ${settings.managerName}")
+                    if (settings.adminName.isNotBlank()) appendLine("المشرف: ${settings.adminName}")
+                    appendLine("عتبة التطابق: ${(settings.matchThreshold * 100f).toInt()}%")
+                    appendLine()
+                    appendLine("الملخص:")
+                    appendLine("• إجمالي المسجلين: ${allStudents.size}")
+                    appendLine("• في الوقت: ${onTimeRecords.size}")
+                    appendLine("• متأخرون: ${lateRecords.size}")
+                    appendLine("• غائبون: ${absentStudents.size}")
+                    appendLine("• نسبة الحضور: $rate%")
+                }
+                "am" -> {
+                    appendLine("ዕለታዊ የመገኘት ሪፖርት — ${settings.academyName}")
+                    appendLine("━━━━━━━━━━━━━━━━━━━━")
+                    appendLine("ቀን: $dateDisplay")
+                    appendLine("የወጣበት ሰዓት: $generatedTime")
+                    if (settings.managerName.isNotBlank()) appendLine("አስተዳዳሪ: ${settings.managerName}")
+                    if (settings.adminName.isNotBlank()) appendLine("ተቆጣጣሪ: ${settings.adminName}")
+                    appendLine("የማመሳሰያ ገደብ: ${(settings.matchThreshold * 100f).toInt()}%")
+                    appendLine()
+                    appendLine("ማጠቃለያ:")
+                    appendLine("• ጠቅላላ አባላት: ${allStudents.size}")
+                    appendLine("• በሰዓቱ: ${onTimeRecords.size}")
+                    appendLine("• የዘገዩ: ${lateRecords.size}")
+                    appendLine("• የቀሩ: ${absentStudents.size}")
+                    appendLine("• የመገኘት መጠን: $rate%")
+                }
+                else -> {
+                    appendLine("Daily Attendance Report — ${settings.academyName}")
+                    appendLine("━━━━━━━━━━━━━━━━━━━━")
+                    appendLine("Date: $dateDisplay")
+                    appendLine("Generated: $generatedTime")
+                    if (settings.managerName.isNotBlank()) appendLine("Manager: ${settings.managerName}")
+                    if (settings.adminName.isNotBlank()) appendLine("Supervisor: ${settings.adminName}")
+                    appendLine("Match Threshold: ${(settings.matchThreshold * 100f).toInt()}%")
+                    appendLine()
+                    appendLine("Summary:")
+                    appendLine("• Total Members: ${allStudents.size}")
+                    appendLine("• On Time: ${onTimeRecords.size}")
+                    appendLine("• Late: ${lateRecords.size}")
+                    appendLine("• Absent: ${absentStudents.size}")
+                    appendLine("• Attendance Rate: $rate%")
+                }
+            }
             appendLine()
 
             if (rankings.isNotEmpty() && rankings.any { it.totalSessionsAttended > 0 }) {
-                appendLine("🏆 أوائل الطلاب (بالدرجة والثانية):")
+                val topTitle = when (lang) {
+                    "ar" -> "الأوائل (بالدرجة والثانية):"
+                    "am" -> "ከፍተኛ ደረጃ ያላቸው:"
+                    else -> "Top Rankings (Score & Seconds):"
+                }
+                appendLine(topTitle)
                 rankings.take(5).forEach { r ->
-                    val delay = if (r.avgDelaySeconds == Double.MAX_VALUE) "—" else formatDelaySecondsShort(r.avgDelaySeconds.toLong())
+                    val delay = if (r.avgDelaySeconds == Double.MAX_VALUE) "—" else formatDelaySecondsShort(r.avgDelaySeconds.toLong(), lang)
                     appendLine("${r.rank}. ${r.student.name} — ${String.format(Locale.US, "%.1f", r.score)}% ($delay)")
                 }
                 appendLine()
             }
 
             if (todayRecords.isNotEmpty()) {
-                appendLine("🕒 سجل الدخول والخروج اليوم:")
+                val logTitle = when (lang) {
+                    "ar" -> "سجل الدخول والخروج اليوم:"
+                    "am" -> "የዛሬ መግቢያ እና መውጫ:"
+                    else -> "Today's Check-In / Check-Out:"
+                }
+                val noOut = when (lang) { "ar" -> "لم يُسجل خروج"; "am" -> "አልወጣም"; else -> "No checkout" }
+                val inLbl = when (lang) { "ar" -> "دخول"; "am" -> "መግቢያ"; else -> "In" }
+                val outLbl = when (lang) { "ar" -> "خروج"; "am" -> "መውጫ"; else -> "Out" }
+                appendLine(logTitle)
                 todayRecords.forEachIndexed { idx, r ->
                     val inT = formatDisplayTimeWithSeconds(r.checkInTimestamp)
-                    val outT = r.checkOutTimestamp?.let { formatDisplayTimeWithSeconds(it) } ?: "لم يُسجل خروج"
+                    val outT = r.checkOutTimestamp?.let { formatDisplayTimeWithSeconds(it) } ?: noOut
                     val periodLabel = r.periodName.ifBlank { r.sessionName }
-                    val lateLabel = if (r.lateMinutes > 0) " • متأخر ${r.lateMinutes} د" else ""
-                    appendLine("${idx + 1}. ${r.studentName} [$periodLabel] — دخول: $inT | خروج: $outT$lateLabel")
+                    val lateLabel = if (r.lateMinutes > 0) " • +${r.lateMinutes}m" else ""
+                    appendLine("${idx + 1}. ${r.studentName} [$periodLabel] — $inLbl: $inT | $outLbl: $outT$lateLabel")
                 }
                 appendLine()
             }
 
             if (absentStudents.isNotEmpty()) {
-                appendLine("❌ الغائبون (${absentStudents.size}):")
+                val absLbl = when (lang) {
+                    "ar" -> "الغائبون (${absentStudents.size}):"
+                    "am" -> "የቀሩ (${absentStudents.size}):"
+                    else -> "Absent (${absentStudents.size}):"
+                }
+                appendLine(absLbl)
                 absentStudents.forEachIndexed { idx, s ->
                     appendLine("${idx + 1}. ${s.name} (${s.registrationNumber})")
                 }
                 appendLine()
             }
-            append("— نظام ${settings.academyName} (يعمل محلياً دون إنترنت)")
+            val footer = when (lang) {
+                "ar" -> "— ${settings.academyName} • FaceTrack Pro (يعمل محلياً دون إنترنت)"
+                "am" -> "— ${settings.academyName} • FaceTrack Pro (ከመስመር ውጭ)"
+                else -> "— ${settings.academyName} • FaceTrack Pro (Offline Local AI)"
+            }
+            append(footer)
         }
     }
 
@@ -548,14 +657,26 @@ class AttendanceRepository(
             return ((diffMs / 60_000L) + 1L).toInt()
         }
 
-        fun formatDelaySecondsShort(delaySeconds: Long): String {
+        fun formatDelaySecondsShort(delaySeconds: Long, languageCode: String = Locale.getDefault().language): String {
             val absSec = abs(delaySeconds)
             val mins = absSec / 60
             val secs = absSec % 60
-            return when {
-                delaySeconds < 0 -> "مبكر ${mins}د ${secs}ث"
-                delaySeconds == 0L -> "على الوقت"
-                else -> "بعد ${mins}د ${secs}ث"
+            return when (languageCode) {
+                "ar" -> when {
+                    delaySeconds < 0 -> "مبكر ${mins}د ${secs}ث"
+                    delaySeconds == 0L -> "على الوقت"
+                    else -> "بعد ${mins}د ${secs}ث"
+                }
+                "am" -> when {
+                    delaySeconds < 0 -> "ቀድሞ ${mins}ደ ${secs}ሴ"
+                    delaySeconds == 0L -> "በሰዓቱ"
+                    else -> "ዘግይቶ ${mins}ደ ${secs}ሴ"
+                }
+                else -> when {
+                    delaySeconds < 0 -> "-${mins}m ${secs}s"
+                    delaySeconds == 0L -> "On time"
+                    else -> "+${mins}m ${secs}s"
+                }
             }
         }
 
@@ -564,25 +685,25 @@ class AttendanceRepository(
                 set(Calendar.HOUR_OF_DAY, hour.coerceIn(0, 23))
                 set(Calendar.MINUTE, minute.coerceIn(0, 59))
             }
-            return SimpleDateFormat("hh:mm a", Locale.forLanguageTag("ar")).format(cal.time)
+            return SimpleDateFormat("hh:mm a", Locale.getDefault()).format(cal.time)
         }
 
         fun todayDateKey(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
         fun formatDisplayTimeWithSeconds(timestamp: Long): String =
-            SimpleDateFormat("hh:mm:ss a", Locale.forLanguageTag("ar")).format(Date(timestamp))
+            SimpleDateFormat("hh:mm:ss a", Locale.getDefault()).format(Date(timestamp))
 
         fun formatDisplayDateTime(timestamp: Long): String =
-            SimpleDateFormat("yyyy/MM/dd  hh:mm:ss a", Locale.forLanguageTag("ar")).format(Date(timestamp))
+            SimpleDateFormat("yyyy/MM/dd  hh:mm:ss a", Locale.getDefault()).format(Date(timestamp))
 
         fun defaultCsvFileName(): String {
             val fmt = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US)
-            return "attendance_aljazaari_${fmt.format(Date())}.csv"
+            return "facetrack_pro_${fmt.format(Date())}.csv"
         }
 
         fun defaultMarkdownFileName(): String {
             val fmt = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US)
-            return "report_aljazaari_${fmt.format(Date())}.md"
+            return "facetrack_report_${fmt.format(Date())}.md"
         }
     }
 }

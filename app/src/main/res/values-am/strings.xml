@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FaceTrack Pro</string>
+    <string name="app_subtitle">ብልህ የፊት ማወቂያ መገኘት እና አስተዳደር ስርዓት</string>
+    <string name="offline_badge">ከመስመር ውጭ • የአካባቢ AI</string>
+
+    <!-- Language Selection -->
+    <string name="language_picker_title">ቋንቋ</string>
+    <string name="lang_amharic">አማርኛ</string>
+    <string name="lang_arabic">العربية (አረብኛ)</string>
+    <string name="lang_english">English (እንግሊዝኛ)</string>
+    <string name="lang_short_am">አማ</string>
+    <string name="lang_short_ar">ع</string>
+    <string name="lang_short_en">EN</string>
+    <string name="org_default_language_label">የተቋሙ ነባሪ ቋንቋ</string>
+    <string name="language_changed_msg">ቋንቋው ወደ %1$s ተቀይሯል</string>
+
+    <!-- Navigation -->
+    <string name="nav_students">ፈረቃዎች እና አባላት</string>
+    <string name="nav_attendance_log">መዝገብ</string>
+    <string name="nav_reports_admin">አስተዳደር እና ሪፖርቶች</string>
+    <string name="nav_back">ተመለስ</string>
+    <string name="nav_model_info">የሞዴል ሁኔታ እና መመሪያ</string>
+
+    <!-- Periods & Check-In / Check-Out -->
+    <string name="section_periods">ለመግባት ወይም ለመውጣት ፈረቃ ይምረጡ</string>
+    <string name="action_check_in">መግቢያ</string>
+    <string name="action_check_out">መውጫ</string>
+    <string name="period_time_range">መግቢያ: %1$s  •  መውጫ: %2$s</string>
+    <string name="period_grace_badge">የእፎይታ ጊዜ %1$d ደ</string>
+    <string name="period_choose_action_title">%1$s</string>
+    <string name="period_choose_action_desc">ራስ-ሰር የፊት ማወቂያ ካሜራ ለመክፈት ተግባር ይምረጡ:</string>
+    <string name="period_manage_title">የፈረቃዎች እና ሰዓቶች አስተዳደር</string>
+    <string name="period_add_button">ፈረቃ ጨምር</string>
+    <string name="period_edit_title">ፈረቃ አርትዕ</string>
+    <string name="period_new_title">አዲስ ፈረቃ ጨምር</string>
+    <string name="period_name_label">የፈረቃ ስም</string>
+    <string name="period_name_hint">ምሳሌ: የከሰዓት ፈረቃ</string>
+    <string name="period_check_in_label">የመግቢያ ሰዓት</string>
+    <string name="period_check_out_label">የመውጫ ሰዓት</string>
+    <string name="period_delete_confirm">ፈረቃውን "%1$s" መሰረዝ ይፈልጋሉ?</string>
+    <string name="period_empty_hint">ከአስተዳደር ቅንብሮች ቢያንስ አንድ ፈረቃ ያክሉ።</string>
+    <string name="period_saved_msg">ፈረቃው "%1$s" ተቀምጧል</string>
+    <string name="period_deleted_msg">ፈረቃው ተሰርዟል</string>
+    <string name="default_period_morning">የጠዋት ፈረቃ</string>
+    <string name="default_period_evening">የማታ ፈረቃ</string>
+    <string name="default_period_night">የሌሊት ፈረቃ</string>
+
+    <!-- Statuses -->
+    <string name="status_present">ተገኝቷል</string>
+    <string name="status_late">ዘግይቷል</string>
+    <string name="status_absent">ቀርቷል</string>
+    <string name="status_early_departure">ቀድሞ ወጥቷል</string>
+    <string name="status_on_leave">በፈቃድ ላይ</string>
+    <string name="status_excused">በምክንያት የቀረ</string>
+
+    <!-- Home / People Screen -->
+    <string name="action_start_attendance">ፈጣን የፊት ፍተሻ</string>
+    <string name="action_add_student">አባል ጨምር</string>
+    <string name="stat_total_students">አባላት</string>
+    <string name="stat_present_today">የተገኙ</string>
+    <string name="stat_late_today">የዘገዩ</string>
+    <string name="stat_absent_today">የቀሩ</string>
+    <string name="stat_attendance_rate">የመገኘት መጠን</string>
+    <string name="search_students_hint">በስም ወይም በመለያ ቁጥር ይፈልጉ…</string>
+    <string name="section_registered_students">የተመዘገቡ አባላት (መገለጫ ለማየት ይንኩ)</string>
+    <string name="empty_students_title">እስካሁን የተመዘገቡ አባላት የሉም</string>
+    <string name="empty_students_desc">ራስ-ሰር የፊት ማወቂያ መግቢያና መውጫ ለማስጀመር አባላትን እና የፊት ምስላቸውን ያክሉ።</string>
+    <string name="empty_search_title">ምንም ውጤት አልተገኘም</string>
+    <string name="empty_search_desc">በሌላ ስም ወይም መለያ ቁጥር ይሞክሩ።</string>
+    <string name="student_reg_number">መለያ ቁጥር: %1$s</string>
+    <string name="student_face_ready">የፊት መረጃ ተቀምጧል</string>
+    <string name="student_delete_title">አባል ሰርዝ</string>
+    <string name="student_delete_confirm">"%1$s" እና ሁሉንም የመገኘት መዝገቦቹን መሰረዝ ይፈልጋሉ?</string>
+    <string name="action_delete">ሰርዝ</string>
+    <string name="action_cancel">ሰርዝ (ተው)</string>
+    <string name="action_ok">እሺ</string>
+    <string name="action_save">አስቀምጥ</string>
+    <string name="action_confirm">አረጋግጥ</string>
+    <string name="action_retry">እንደገና ሞክር</string>
+
+    <!-- Add Member Screen -->
+    <string name="add_student_title">አዲስ አባል ጨምር</string>
+    <string name="label_student_name">ሙሉ ስም</string>
+    <string name="hint_student_name">ምሳሌ: ሳሙኤል በቀለ</string>
+    <string name="label_reg_number">የመለያ / ምዝገባ ቁጥር</string>
+    <string name="hint_reg_number">ምሳሌ: FT-104</string>
+    <string name="action_capture_face">የፊት ፎቶ ያንሱ</string>
+    <string name="action_retake_face">ፎቶ እንደገና ያንሱ</string>
+    <string name="action_save_student">አባሉን አስቀምጥ</string>
+    <string name="face_captured_success">የፊት መለያ በተሳካ ሁኔታ ተወስዷል (192-dim)</string>
+    <string name="face_not_captured_hint">በጥሩ ብርሃን ግልጽ የፊት ፎቶ ያንሱ</string>
+    <string name="error_name_required">እባክዎ ሙሉ ስም ያስገቡ</string>
+    <string name="error_reg_required">እባክዎ የመለያ ቁጥር ያስገቡ</string>
+    <string name="error_reg_duplicate">ይህ የመለያ ቁጥር አስቀድሞ ተመዝግቧል</string>
+    <string name="error_face_required">እባክዎ መጀመሪያ የፊት ፎቶ ያንሱ</string>
+    <string name="msg_student_saved">"%1$s" በተሳካ ሁኔታ ተቀምጧል</string>
+    <string name="msg_student_deleted">አባሉ ተሰርዟል</string>
+
+    <!-- Member Detail Screen -->
+    <string name="student_account_title">የአባል መገለጫ</string>
+    <string name="student_rank_badge">ደረጃ #%1$d</string>
+    <string name="student_stat_score">ውጤት</string>
+    <string name="student_stat_attendance_pct">የመገኘት %</string>
+    <string name="student_stat_hours">ደቂቃዎች</string>
+    <string name="student_stat_precision">የመግቢያ ልዩነት</string>
+    <string name="student_history_title">የመገኘት ታሪክ (%1$d)</string>
+    <string name="student_history_empty">እስካሁን የመግቢያ ወይም የመውጫ መዝገብ የለም።</string>
+    <string name="student_export_csv">የአባሉን CSV አውጣ</string>
+    <string name="student_check_in_time">መግቢያ: %1$s</string>
+    <string name="student_check_out_time">መውጫ: %1$s</string>
+    <string name="student_not_checked_out">ገና አልወጣም</string>
+
+    <!-- Camera Screen -->
+    <string name="camera_enroll_title">የፊት መለያ ምዝገባ</string>
+    <string name="camera_hint_place_face">ፊቱን በመመሪያው ክፈፍ ውስጥ ያድርጉ</string>
+    <string name="camera_hint_single_face">ፊት ተገኝቷል — በራስ-ሰር እየቀረጸ ነው…</string>
+    <string name="camera_hint_single_manual">ግልጽ ፊት ተገኝቷል — ቀረጻን ይጫኑ</string>
+    <string name="camera_hint_multiple_faces">በካሜራው ፊት አንድ ፊት ብቻ መሆን አለበት</string>
+    <string name="camera_hint_no_face">እስካሁን ፊት አልተገኘም</string>
+    <string name="camera_action_capture">ቅረጽ</string>
+    <string name="camera_action_switch">ካሜራ ቀይር</string>
+    <string name="camera_auto_capture_label">ፈጣን ራስ-ሰር ቀረጻ</string>
+    <string name="camera_permission_title">የካሜራ ፈቃድ ያስፈልጋል</string>
+    <string name="camera_permission_desc">ካሜራው በመሳሪያዎ ላይ ብቻ ለፊት ማወቂያ መገኘት ይውላል። ምንም ፎቶ ከመሳሪያዎ አይወጣም።</string>
+    <string name="camera_permission_grant">የካሜራ ፈቃድ ስጥ</string>
+    <string name="camera_error_no_face">ፊት አልተገኘም። እባክዎ በጥሩ ብርሃን እንደገና ይሞክሩ።</string>
+    <string name="camera_error_multi_face">ከአንድ በላይ ፊት ተገኝቷል። አንድ ሰው ብቻ ያንሱ።</string>
+    <string name="camera_error_extract">የፊት መለያ ማውጣት አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="camera_error_init">ካሜራውን በዚህ መሳሪያ ላይ ማስጀመር አልተቻለም።</string>
+
+    <!-- Live Attendance Camera Screen -->
+    <string name="attendance_live_title">ራስ-ሰር የፊት ፍተሻ</string>
+    <string name="attendance_mode_check_in">መግቢያ • %1$s</string>
+    <string name="attendance_mode_check_out">መውጫ • %1$s</string>
+    <string name="attendance_status_scanning">ፊት እየተመረመረ ነው…</string>
+    <string name="attendance_status_present">ተገኝቷል</string>
+    <string name="attendance_status_late">ዘግይቷል</string>
+    <string name="attendance_status_absent">ቀርቷል</string>
+    <string name="attendance_status_unknown">አልታወቀም</string>
+    <string name="attendance_threshold_dynamic">የማመሳሰያ ገደብ: %1$d%%</string>
+    <string name="attendance_session_count">ዛሬ የተመዘገቡ: %1$d</string>
+    <string name="attendance_no_students_warning">የተመዘገቡ አባላት የሉም። መጀመሪያ አባላትን ያክሉ።</string>
+    <string name="attendance_just_marked">ተገኝቷል — %1$s ተመዝግቧል</string>
+    <string name="attendance_check_in_confirmed">ተገኝቷል! የ%1$s መግቢያ ተመዝግቧል</string>
+    <string name="attendance_check_out_confirmed">የ%1$s መውጫ በተሳካ ሁኔታ ተመዝግቧል</string>
+    <string name="attendance_already_done_in">ለዚህ ፈረቃ አስቀድሞ ገብተዋል</string>
+    <string name="attendance_already_done_out">ለዚህ ፈረቃ አስቀድሞ ወጥተዋል</string>
+    <string name="attendance_not_checked_in_yet">%1$s ለዚህ ፈረቃ ገና መግቢያ አልተመዘገበም</string>
+    <string name="attendance_no_match_title">ይቅርታ፣ ፊትዎ አልተዛመደም</string>
+    <string name="attendance_no_match_desc">እባክዎ በጥሩ ብርሃን በቀጥታ ወደ ካሜራው ተመልክተው እንደገና ይሞክሩ።</string>
+    <string name="attendance_auto_closing">ካሜራው በራስ-ሰር እየተዘጋ ነው…</string>
+    <string name="attendance_late_badge">ዘግይቷል %1$d ደ</string>
+    <string name="attendance_match_percent">%1$d%%</string>
+
+    <!-- Attendance Log Screen -->
+    <string name="log_title">የመግቢያ እና መውጫ መዝገብ</string>
+    <string name="log_filter_today">ዛሬ</string>
+    <string name="log_filter_late">የዘገዩ</string>
+    <string name="log_filter_absent">የቀሩ</string>
+    <string name="log_filter_all">ሁሉም</string>
+    <string name="log_export_csv">CSV አውጣ</string>
+    <string name="log_export_md">Markdown አውጣ</string>
+    <string name="log_share_quick">ለአስተዳዳሪ ላክ</string>
+    <string name="log_export_success">ፋይሉ በተሳካ ሁኔታ ተቀምጧል</string>
+    <string name="log_export_empty">ለማውጣት ምንም መዝገብ የለም</string>
+    <string name="log_export_failed">ፋይሉን ማስቀመጥ አልተቻለም</string>
+    <string name="log_empty_title">ተዛማጅ መዝገብ የለም</string>
+    <string name="log_empty_desc">የመግቢያና መውጫ ሰዓት (ሰ:ደ:ሴ) እና የዘገየ ጊዜ እዚህ ይታያሉ።</string>
+    <string name="log_clear_today">የዛሬን መዝገብ አጽዳ</string>
+    <string name="log_clear_confirm">የዛሬን የመገኘት መዝገቦች ሁሉ መሰረዝ ይፈልጋሉ?</string>
+    <string name="log_csv_header">ደረጃ,ስም,መለያ ቁጥር,ፈረቃ,ቀን,መግቢያ (ሰ:ደ:ሴ),መውጫ (ሰ:ደ:ሴ),ቆይታ (ደቂቃ),ልዩነት (ሰከንድ),ተዛማጅ %,ውጤት,ሁኔታ,የዘገየ (ደቂቃ)</string>
+    <string name="log_records_count">ጠቅላላ: %1$d</string>
+    <string name="log_all_present_title">በጣም ጥሩ! ዛሬ የቀረ የለም</string>
+    <string name="log_all_present_desc">ሁሉም የተመዘገቡ አባላት በዚህ ፈረቃ ተገኝተዋል።</string>
+
+    <!-- Admin PIN Gate -->
+    <string name="pin_lock_title">አስተዳደር ተቆልፏል</string>
+    <string name="pin_lock_subtitle">ለመቀጠል የአስተዳዳሪ PIN ያስገቡ</string>
+    <string name="pin_wrong_error">የተሳሳተ PIN፣ እባክዎ እንደገና ይሞክሩ</string>
+    <string name="pin_setup_banner_title">የአስተዳደር PIN ጥበቃ (አማራጭ)</string>
+    <string name="pin_setup_banner_desc">አሁን ለሙከራ ክፍት ነው። ፈረቃዎችንና ሪፖርቶችን ለመጠበቅ PIN ያዘጋጁ።</string>
+    <string name="pin_set_button">PIN አዘጋጅ</string>
+    <string name="pin_change_button">PIN ቀይር</string>
+    <string name="pin_remove_button">PIN አስወግድ</string>
+    <string name="pin_lock_now">አስተዳደርን ቆልፍ</string>
+    <string name="pin_dialog_title">የአስተዳዳሪ PIN አዘጋጅ</string>
+    <string name="pin_dialog_hint">ከ4 እስከ 6 አሃዞች ያስገቡ</string>
+    <string name="pin_dialog_error">PIN ከ4 እስከ 6 አሃዞች መሆን አለበት</string>
+    <string name="pin_saved_msg">የአስተዳዳሪ PIN በተሳካ ሁኔታ ነቅቷል</string>
+    <string name="pin_removed_msg">የአስተዳዳሪ PIN ተሰርዟል</string>
+
+    <!-- Reports & Admin Screen -->
+    <string name="reports_title">አስተዳደር፣ ሪፖርቶች እና ደረጃ</string>
+    <string name="reports_subtitle">ፈረቃዎችን፣ ደረጃን በሰከንድ እና ኦፊሴላዊ ሪፖርቶችን ያስተዳድሩ</string>
+    <string name="reports_summary_card_title">የዛሬ ማጠቃለያ</string>
+    <string name="reports_on_time">በሰዓቱ</string>
+    <string name="reports_late">የዘገዩ</string>
+    <string name="reports_absent">የቀሩ</string>
+    <string name="reports_avg_accuracy">አማካይ ትክክለኛነት</string>
+    <string name="leaderboard_title">የደረጃ ሰሌዳ (በውጤት እና ሰከንድ)</string>
+    <string name="leaderboard_empty">ደረጃዎችን ለማየት መግቢያዎችን ይመዝግቡ።</string>
+    <string name="reports_send_section_title">ሪፖርቶችን አውጣ እና አጋራ</string>
+    <string name="report_send_email">ለአስተዳዳሪ ኢሜይል</string>
+    <string name="report_share_manager">አጋራ / WhatsApp</string>
+    <string name="report_send_csv_manager">CSV (Excel)</string>
+    <string name="report_send_markdown">Markdown ሪፖርት</string>
+    <string name="report_copy_text">ሪፖርት ቅዳ</string>
+    <string name="report_copied_success">ሙሉው ሪፖርት ተቀድቷል</string>
+    <string name="report_no_app_error">ሪፖርቱን ለማጋራት ተስማሚ መተግበሪያ አልተገኘም</string>
+    <string name="report_preview_title">የሪፖርት ቅድመ እይታ</string>
+    <string name="report_email_subject">የ%1$s መገኘት ሪፖርት (%2$s)</string>
+    <string name="report_absent_list_title">ዛሬ የቀሩ (%1$d)</string>
+
+    <string name="admin_settings_title">የተቋም እና አስተዳዳሪ መረጃ</string>
+    <string name="label_academy_name">የተቋም ስም</string>
+    <string name="label_session_name">ክፍል / ቅርንጫፍ</string>
+    <string name="label_admin_name">ተቆጣጣሪ / ኃላፊ</string>
+    <string name="label_manager_name">የአስተዳዳሪ ስም</string>
+    <string name="label_manager_email">የአስተዳዳሪ ኢሜይል</string>
+    <string name="label_manager_phone">የአስተዳዳሪ ስልክ (አማራጭ)</string>
+    <string name="admin_settings_saved">የተቋም እና የመገኘት ቅንብሮች ተቀምጠዋል</string>
+    <string name="smart_settings_title">ብልህ የማወቂያ ቅንብሮች</string>
+    <string name="label_threshold_slider">ራስ-ሰር የማመሳሰያ ገደብ: %1$d%%</string>
+    <string name="label_threshold_hint">ለፈጣን ማወቂያ ነባሪው 55% ነው (በተለያየ ብርሃንና አቅጣጫ)</string>
+    <string name="label_auto_capture_toggle">በምዝገባ ጊዜ ፈጣን ራስ-ሰር ቀረጻ</string>
+    <string name="label_sound_feedback_toggle">የድምፅ እና የንዝረት ማሳወቂያ</string>
+    <string name="label_hour">ሰዓት</string>
+    <string name="label_minute">ደቂቃ</string>
+    <string name="label_grace_minutes">የእፎይታ ደቂቃ</string>
+
+    <!-- Model Status & Setup Guide -->
+    <string name="model_status_ready_title">የ MobileFaceNet ሞዴል ዝግጁ ነው</string>
+    <string name="model_status_missing_title">የሞዴል ፋይል በ assets ውስጥ የለም</string>
+    <string name="model_guide_button">የመጫኛ መመሪያ</string>
+    <string name="model_guide_sheet_title">የፊት ማወቂያ ሞዴል ማዋቀር</string>
+    <string name="model_guide_step_1">1. MobileFaceNet TFLite ሞዴል ያውርዱ (192-dim, 112×112 RGB)።</string>
+    <string name="model_guide_step_2">2. የፋይሉን ስም ወደ mobilefacenet.tflite ይቀይሩ።</string>
+    <string name="model_guide_step_3">3. በ app/src/main/assets/ ውስጥ ያስቀምጡት።</string>
+    <string name="model_guide_step_4">4. በ Android Studio እንደገና ይገንቡ፤ ከመስመር ውጭ በራስ-ሰር ይጫናል።</string>
+    <string name="model_guide_specs_title">የሚያስፈልጉ የሞዴል መመዘኛዎች</string>
+    <string name="model_guide_specs_body">ግብዓት: [1, 112, 112, 3] Float32\nማስተካከያ: (Pixel - 127.5) / 128.0\nውጤት: [1, 192] Float32 (L2 normalized)\nነባሪ ንጽጽር: Cosine ≥ 0.55 (ሊቀየር የሚችል)</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_academy_banner">የ FaceTrack Pro የተቋም ባነር</string>
+    <string name="cd_empty_students">ምንም አባል የለም</string>
+    <string name="cd_search_clear">ፍለጋ አጽዳ</string>
+    <string name="cd_delete_student">አባል ሰርዝ</string>
+    <string name="cd_captured_face">የተነሳ የፊት ምስል</string>
+    <string name="cd_edit_period">ፈረቃ አርትዕ</string>
+    <string name="cd_delete_period">ፈረቃ ሰርዝ</string>
+    <string name="cd_pin_backspace">የመጨረሻውን አሃዝ አጥፋ</string>
+</resources>

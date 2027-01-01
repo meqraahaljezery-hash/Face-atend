@@ -21,77 +21,112 @@ val TajawalFontFamily = FontFamily(
     Font(R.font.tajawal, FontWeight.Bold)
 )
 
-val AlJazaariTypography = Typography(
-    displaySmall = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 30.sp,
-        lineHeight = 40.sp
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 24.sp,
-        lineHeight = 34.sp
-    ),
-    headlineSmall = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 20.sp,
-        lineHeight = 30.sp
-    ),
-    titleLarge = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 18.sp,
-        lineHeight = 28.sp
-    ),
-    titleMedium = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 24.sp
-    ),
-    titleSmall = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        lineHeight = 22.sp
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = TajawalFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp
-    ),
-    bodyMedium = TextStyle(
-        fontFamily = TajawalFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 21.sp
-    ),
-    bodySmall = TextStyle(
-        fontFamily = TajawalFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        lineHeight = 18.sp
-    ),
-    labelLarge = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 20.sp
-    ),
-    labelMedium = TextStyle(
-        fontFamily = CairoFontFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = TajawalFontFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 14.sp
-    )
+val AlmaraiFontFamily = FontFamily(
+    Font(R.font.almarai, FontWeight.Normal),
+    Font(R.font.almarai, FontWeight.Medium),
+    Font(R.font.almarai, FontWeight.SemiBold),
+    Font(R.font.almarai, FontWeight.Bold)
 )
+
+val EthiopicFontFamily = FontFamily(
+    Font(R.font.ft_ethiopic, FontWeight.Normal),
+    Font(R.font.ft_ethiopic, FontWeight.Medium),
+    Font(R.font.ft_ethiopic, FontWeight.SemiBold),
+    Font(R.font.ft_ethiopic, FontWeight.Bold)
+)
+
+val PlusJakartaSansFontFamily = FontFamily(
+    Font(R.font.ft_jakarta, FontWeight.Normal),
+    Font(R.font.ft_jakarta, FontWeight.Medium),
+    Font(R.font.ft_jakarta, FontWeight.SemiBold),
+    Font(R.font.ft_jakarta, FontWeight.Bold)
+)
+
+fun buildTypographyForLanguage(languageCode: String): Typography {
+    val displayFont = when (languageCode) {
+        "am" -> EthiopicFontFamily
+        "ar" -> AlmaraiFontFamily
+        else -> PlusJakartaSansFontFamily
+    }
+    val bodyFont = when (languageCode) {
+        "am" -> EthiopicFontFamily
+        "ar" -> AlmaraiFontFamily
+        else -> PlusJakartaSansFontFamily
+    }
+    return Typography(
+        displaySmall = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.Bold,
+            fontSize = 30.sp,
+            lineHeight = 40.sp
+        ),
+        headlineMedium = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp,
+            lineHeight = 34.sp
+        ),
+        headlineSmall = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 20.sp,
+            lineHeight = 30.sp
+        ),
+        titleLarge = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+            lineHeight = 28.sp
+        ),
+        titleMedium = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 16.sp,
+            lineHeight = 24.sp
+        ),
+        titleSmall = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.Medium,
+            fontSize = 14.sp,
+            lineHeight = 22.sp
+        ),
+        bodyLarge = TextStyle(
+            fontFamily = bodyFont,
+            fontWeight = FontWeight.Normal,
+            fontSize = 16.sp,
+            lineHeight = 24.sp
+        ),
+        bodyMedium = TextStyle(
+            fontFamily = bodyFont,
+            fontWeight = FontWeight.Normal,
+            fontSize = 14.sp,
+            lineHeight = 21.sp
+        ),
+        bodySmall = TextStyle(
+            fontFamily = bodyFont,
+            fontWeight = FontWeight.Normal,
+            fontSize = 12.sp,
+            lineHeight = 18.sp
+        ),
+        labelLarge = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp
+        ),
+        labelMedium = TextStyle(
+            fontFamily = displayFont,
+            fontWeight = FontWeight.Medium,
+            fontSize = 12.sp,
+            lineHeight = 16.sp
+        ),
+        labelSmall = TextStyle(
+            fontFamily = bodyFont,
+            fontWeight = FontWeight.Medium,
+            fontSize = 11.sp,
+            lineHeight = 14.sp
+        )
+    )
+}
+
+val AlJazaariTypography = buildTypographyForLanguage("am")

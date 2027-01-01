@@ -1,18 +1,19 @@
 package com.example.data.local
 
 import android.content.Context
+import com.example.core.i18n.AppLanguage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.security.MessageDigest
 
 /**
- * إعدادات الإدارة، بيانات المدير/المشرف، وقت الحلقة، عتبة التطابق (افتراضياً 55%)،
- * وحماية لوحة الإدارة برمز PIN مشفّر بـ SHA-256 (اختياري؛ يكون فارغاً للتجربة حتى يحدده المدير).
+ * Organization branding, admin/manager info, schedule defaults, recognition threshold (default 55%),
+ * default language (Amharic on first launch), and optional SHA-256 Admin PIN.
  */
 data class AdminSettings(
-    val academyName: String = "مقرأة الإمام الجزري",
-    val sessionName: String = "الحلقة الرئيسية",
+    val academyName: String = DEFAULT_ORG_NAME,
+    val sessionName: String = DEFAULT_GROUP_NAME,
     val adminName: String = "",
     val managerName: String = "",
     val managerEmail: String = "",
@@ -23,8 +24,14 @@ data class AdminSettings(
     val matchThreshold: Float = 0.55f,
     val autoCaptureEnabled: Boolean = true,
     val feedbackSoundEnabled: Boolean = true,
+    val defaultLanguageCode: String = AppLanguage.DEFAULT.code,
     val hasPinSet: Boolean = false
-)
+) {
+    companion object {
+        const val DEFAULT_ORG_NAME = "FaceTrack Pro"
+        const val DEFAULT_GROUP_NAME = "Main Branch"
+    }
+}
 
 class AdminSettingsStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -34,12 +41,21 @@ class AdminSettingsStore(context: Context) {
 
     private fun readSettings(): AdminSettings {
         val pinHash = prefs.getString(KEY_ADMIN_PIN_HASH, "").orEmpty()
+        val storedOrg = prefs.getString(KEY_ACADEMY_NAME, null)
+        val resolvedOrg = if (storedOrg.isNullOrBlank()) {
+            AdminSettings.DEFAULT_ORG_NAME
+        } else {
+            storedOrg
+        }
+        val storedGroup = prefs.getString(KEY_SESSION_NAME, null)
+        val resolvedGroup = if (storedGroup.isNullOrBlank()) {
+            AdminSettings.DEFAULT_GROUP_NAME
+        } else {
+            storedGroup
+        }
         return AdminSettings(
-            academyName = prefs.getString(KEY_ACADEMY_NAME, "مقرأة الإمام الجزري")
-                ?.let { if (it == "المقرأة الإمام الجزري" || it.isBlank()) "مقرأة الإمام الجزري" else it }
-                ?: "مقرأة الإمام الجزري",
-            sessionName = prefs.getString(KEY_SESSION_NAME, "الحلقة الرئيسية")
-                ?.ifBlank { "الحلقة الرئيسية" } ?: "الحلقة الرئيسية",
+            academyName = resolvedOrg,
+            sessionName = resolvedGroup,
             adminName = prefs.getString(KEY_ADMIN_NAME, "") ?: "",
             managerName = prefs.getString(KEY_MANAGER_NAME, "") ?: "",
             managerEmail = prefs.getString(KEY_MANAGER_EMAIL, "") ?: "",
@@ -50,6 +66,8 @@ class AdminSettingsStore(context: Context) {
             matchThreshold = prefs.getFloat(KEY_MATCH_THRESHOLD, DEFAULT_THRESHOLD).coerceIn(0.45f, 0.90f),
             autoCaptureEnabled = prefs.getBoolean(KEY_AUTO_CAPTURE, true),
             feedbackSoundEnabled = prefs.getBoolean(KEY_FEEDBACK_SOUND, true),
+            defaultLanguageCode = prefs.getString(KEY_DEFAULT_LANGUAGE, AppLanguage.DEFAULT.code)
+                ?: AppLanguage.DEFAULT.code,
             hasPinSet = pinHash.isNotEmpty()
         )
     }
@@ -57,8 +75,8 @@ class AdminSettingsStore(context: Context) {
     fun update(transform: (AdminSettings) -> AdminSettings) {
         val next = transform(_settings.value)
         prefs.edit()
-            .putString(KEY_ACADEMY_NAME, next.academyName.trim().ifBlank { "مقرأة الإمام الجزري" })
-            .putString(KEY_SESSION_NAME, next.sessionName.trim().ifBlank { "الحلقة الرئيسية" })
+            .putString(KEY_ACADEMY_NAME, next.academyName.trim().ifBlank { AdminSettings.DEFAULT_ORG_NAME })
+            .putString(KEY_SESSION_NAME, next.sessionName.trim().ifBlank { AdminSettings.DEFAULT_GROUP_NAME })
             .putString(KEY_ADMIN_NAME, next.adminName.trim())
             .putString(KEY_MANAGER_NAME, next.managerName.trim())
             .putString(KEY_MANAGER_EMAIL, next.managerEmail.trim())
@@ -69,6 +87,7 @@ class AdminSettingsStore(context: Context) {
             .putFloat(KEY_MATCH_THRESHOLD, next.matchThreshold.coerceIn(0.45f, 0.90f))
             .putBoolean(KEY_AUTO_CAPTURE, next.autoCaptureEnabled)
             .putBoolean(KEY_FEEDBACK_SOUND, next.feedbackSoundEnabled)
+            .putString(KEY_DEFAULT_LANGUAGE, AppLanguage.fromCode(next.defaultLanguageCode).code)
             .apply()
         _settings.value = readSettings()
     }
@@ -112,6 +131,7 @@ class AdminSettingsStore(context: Context) {
         private const val KEY_MATCH_THRESHOLD = "match_threshold"
         private const val KEY_AUTO_CAPTURE = "auto_capture"
         private const val KEY_FEEDBACK_SOUND = "feedback_sound"
+        private const val KEY_DEFAULT_LANGUAGE = "default_language"
         private const val KEY_ADMIN_PIN_HASH = "admin_pin_hash"
     }
 }

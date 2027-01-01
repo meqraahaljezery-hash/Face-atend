@@ -24,6 +24,9 @@ data class AdminSettings(
     val matchThreshold: Float = 0.55f,
     val autoCaptureEnabled: Boolean = true,
     val feedbackSoundEnabled: Boolean = true,
+    val feedbackVolumePercent: Int = 85,
+    val hapticsEnabled: Boolean = true,
+    val livenessCheckEnabled: Boolean = true,
     val defaultLanguageCode: String = AppLanguage.DEFAULT.code,
     val hasPinSet: Boolean = false
 ) {
@@ -66,6 +69,9 @@ class AdminSettingsStore(context: Context) {
             matchThreshold = prefs.getFloat(KEY_MATCH_THRESHOLD, DEFAULT_THRESHOLD).coerceIn(0.45f, 0.90f),
             autoCaptureEnabled = prefs.getBoolean(KEY_AUTO_CAPTURE, true),
             feedbackSoundEnabled = prefs.getBoolean(KEY_FEEDBACK_SOUND, true),
+            feedbackVolumePercent = prefs.getInt(KEY_FEEDBACK_VOLUME, 85).coerceIn(0, 100),
+            hapticsEnabled = prefs.getBoolean(KEY_HAPTICS_ENABLED, true),
+            livenessCheckEnabled = prefs.getBoolean(KEY_LIVENESS_ENABLED, true),
             defaultLanguageCode = prefs.getString(KEY_DEFAULT_LANGUAGE, AppLanguage.DEFAULT.code)
                 ?: AppLanguage.DEFAULT.code,
             hasPinSet = pinHash.isNotEmpty()
@@ -87,6 +93,9 @@ class AdminSettingsStore(context: Context) {
             .putFloat(KEY_MATCH_THRESHOLD, next.matchThreshold.coerceIn(0.45f, 0.90f))
             .putBoolean(KEY_AUTO_CAPTURE, next.autoCaptureEnabled)
             .putBoolean(KEY_FEEDBACK_SOUND, next.feedbackSoundEnabled)
+            .putInt(KEY_FEEDBACK_VOLUME, next.feedbackVolumePercent.coerceIn(0, 100))
+            .putBoolean(KEY_HAPTICS_ENABLED, next.hapticsEnabled)
+            .putBoolean(KEY_LIVENESS_ENABLED, next.livenessCheckEnabled)
             .putString(KEY_DEFAULT_LANGUAGE, AppLanguage.fromCode(next.defaultLanguageCode).code)
             .apply()
         _settings.value = readSettings()
@@ -131,6 +140,9 @@ class AdminSettingsStore(context: Context) {
         private const val KEY_MATCH_THRESHOLD = "match_threshold"
         private const val KEY_AUTO_CAPTURE = "auto_capture"
         private const val KEY_FEEDBACK_SOUND = "feedback_sound"
+        private const val KEY_FEEDBACK_VOLUME = "feedback_volume"
+        private const val KEY_HAPTICS_ENABLED = "haptics_enabled"
+        private const val KEY_LIVENESS_ENABLED = "liveness_enabled"
         private const val KEY_DEFAULT_LANGUAGE = "default_language"
         private const val KEY_ADMIN_PIN_HASH = "admin_pin_hash"
     }

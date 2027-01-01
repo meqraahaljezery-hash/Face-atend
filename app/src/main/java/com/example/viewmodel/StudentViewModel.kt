@@ -17,6 +17,7 @@ import com.example.data.repository.AttendanceRepository
 import com.example.data.repository.InsertStudentResult
 import com.example.data.repository.PeriodActionResult
 import com.example.data.repository.StudentRanking
+import com.example.core.audio.ScannerCue
 import com.example.ml.EmbeddingResult
 import com.example.ml.FaceEmbeddingExtractor
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +50,7 @@ sealed interface PeriodScanOutcome {
     ) : PeriodScanOutcome
 
     data class NotCheckedInYet(val studentName: String) : PeriodScanOutcome
+    data object SpoofSuspect : PeriodScanOutcome
     data object NoMatch : PeriodScanOutcome
 }
 
@@ -155,8 +157,8 @@ class StudentViewModel(application: Application) : AndroidViewModel(application)
     private val _studentSavedEvent = MutableSharedFlow<Unit>(extraBufferCapacity = 2)
     val studentSavedEvent: SharedFlow<Unit> = _studentSavedEvent.asSharedFlow()
 
-    private val _feedbackEvent = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
-    val feedbackEvent: SharedFlow<Unit> = _feedbackEvent.asSharedFlow()
+    private val _feedbackEvent = MutableSharedFlow<ScannerCue>(extraBufferCapacity = 8)
+    val feedbackEvent: SharedFlow<ScannerCue> = _feedbackEvent.asSharedFlow()
 
     init {
         viewModelScope.launch {
@@ -514,12 +516,31 @@ class StudentViewModel(application: Application) : AndroidViewModel(application)
                         lateMinutes = result.record.lateMinutes,
                         isRepeat = result.isRepeat
                     )
-                    if (!result.isRepeat && settingsStore.settings.value.feedbackSoundEnabled) {
-                        _feedbackEvent.emit(Unit)
+                    if (settingsStore.settings.value.feedbackSoundEnabled) {
+                        if (result.isRepeat) {
+                            _feedbackEvent.emit(ScannerCue.DUPLICATE)
+                        } else {
+                            // Emit 3-beep confirmation strictly AFTER Room write succeeded
+                            _feedbackEvent.emit(ScannerCue.SUCCESS_CONFIRMED)
+                        }
                     }
                 }
                 is PeriodActionResult.NotCheckedInYet -> {
                     _scanOutcome.value = PeriodScanOutcome.NotCheckedInYet(student.name)
+                    if (settingsStore.settings.value.feedbackSoundEnabled) {
+                        _feedbackEvent.emit(ScannerCue.FAILURE)
+                    }
+                }
+            }
+        }
+    }
+
+    fun onSpoofSuspectDetected() {
+        if (_scanOutcome.value == null) {
+            _scanOutcome.value = PeriodScanOutcome.SpoofSuspect
+            viewModelScope.launch {
+                if (settingsStore.settings.value.feedbackSoundEnabled) {
+                    _feedbackEvent.emit(ScannerCue.FAILURE)
                 }
             }
         }
@@ -528,6 +549,11 @@ class StudentViewModel(application: Application) : AndroidViewModel(application)
     fun onNoFaceMatchDetected() {
         if (_scanOutcome.value == null) {
             _scanOutcome.value = PeriodScanOutcome.NoMatch
+            viewModelScope.launch {
+                if (settingsStore.settings.value.feedbackSoundEnabled) {
+                    _feedbackEvent.emit(ScannerCue.FAILURE)
+                }
+            }
         }
     }
 

@@ -250,4 +250,19 @@
     <string name="cd_edit_period">Edit shift</string>
     <string name="cd_delete_period">Delete shift</string>
     <string name="cd_pin_backspace">Delete last digit</string>
+
+    <!-- Biometric Scanner, Quality, Liveness & Sound -->
+    <string name="scanner_quality_too_far">Move closer to the camera</string>
+    <string name="scanner_quality_angle_off">Look directly at the camera</string>
+    <string name="scanner_quality_too_dark">Lighting is too low — brighten area</string>
+    <string name="scanner_quality_too_bright">Too much glare — adjust lighting</string>
+    <string name="scanner_quality_blurry">Hold still for a clearer image</string>
+    <string name="scanner_liveness_checking">Verifying live presence…</string>
+    <string name="liveness_failed_title">Live presence check failed</string>
+    <string name="liveness_failed_desc">Please stand directly in front of the camera and blink or move slightly instead of using a static photo or screen.</string>
+    <string name="label_sound_volume_slider">Scanner sound volume: %1$d%%</string>
+    <string name="label_haptics_toggle">Light vibration on scan events</string>
+    <string name="label_liveness_toggle">Lightweight liveness anti-spoofing check</string>
+    <string name="label_liveness_hint">Detects eye blinks and natural micro-motion to deter static photos without slowing check-in</string>
+    <string name="cd_toggle_mute">Toggle scanner sound</string>
 </resources>

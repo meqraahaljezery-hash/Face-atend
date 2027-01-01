@@ -29,7 +29,7 @@ sealed interface EmbeddingResult {
  * - أبعاد المدخل: [1, 112, 112, 3] Float32 (RGB)
  * - التطبيع: (pixel - 127.5f) / 128.0f
  * - أبعاد المخرج: [1, 192] Float32 مُطبّع بمعيار L2
- * - عتبة التشابه الجيبي (Cosine Similarity): 0.75f
+ * - عتبة التشابه الجيبي الافتراضية (Cosine Similarity): 0.55f (قابلة للتعديل من الإعدادات)
  */
 class FaceEmbeddingExtractor(context: Context) : AutoCloseable {
 
@@ -155,7 +155,7 @@ class FaceEmbeddingExtractor(context: Context) : AutoCloseable {
 
         /**
          * يحسب التشابه الجيبي (Cosine Similarity) بين متجهين للوجه.
-         * القيمة تكون بين -1 و 1، وتُعدّ مطابقة عندما تتجاوز 0.75.
+         * القيمة تكون بين -1 و 1، وتُعدّ مطابقة عندما تتجاوز العتبة المحددة (افتراضياً 0.55).
          */
         fun cosineSimilarity(vecA: FloatArray, vecB: FloatArray): Float {
             if (vecA.size != vecB.size || vecA.isEmpty()) return 0f

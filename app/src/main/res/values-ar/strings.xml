@@ -250,4 +250,19 @@
     <string name="cd_edit_period">تعديل الفترة</string>
     <string name="cd_delete_period">حذف الفترة</string>
     <string name="cd_pin_backspace">مسح الرقم الأخير</string>
+
+    <!-- Biometric Scanner, Quality, Liveness & Sound -->
+    <string name="scanner_quality_too_far">اقترب قليلاً من الكاميرا</string>
+    <string name="scanner_quality_angle_off">انظر مباشرة إلى الكاميرا</string>
+    <string name="scanner_quality_too_dark">الإضاءة منخفضة — حسّن الإضاءة</string>
+    <string name="scanner_quality_too_bright">إضاءة قوية جداً — عدّل الزاوية</string>
+    <string name="scanner_quality_blurry">اثبت قليلاً لوضوح الصورة</string>
+    <string name="scanner_liveness_checking">جارٍ التحقق من الحيوية…</string>
+    <string name="liveness_failed_title">تعذر التحقق من الحيوية</string>
+    <string name="liveness_failed_desc">يرجى الوقوف مباشرة أمام الكاميرا والرمش أو التحرك الخفيف بدلاً من استخدام صورة أو شاشة ثابتة.</string>
+    <string name="label_sound_volume_slider">مستوى صوت الماسح: %1$d%%</string>
+    <string name="label_haptics_toggle">اهتزاز خفيف عند التحضير</string>
+    <string name="label_liveness_toggle">فحص حيوية الوجه الخفيف ضد التزييف</string>
+    <string name="label_liveness_hint">يرصد الرمش والحركة الطبيعية للحد من الصور الثابتة دون إبطاء التحضير</string>
+    <string name="cd_toggle_mute">كتم أو تشغيل صوت الماسح</string>
 </resources>

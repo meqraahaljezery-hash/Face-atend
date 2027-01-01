@@ -28,6 +28,13 @@ val AlmaraiFontFamily = FontFamily(
     Font(R.font.almarai, FontWeight.Bold)
 )
 
+val AbyssinicaSilFontFamily = FontFamily(
+    Font(R.font.abyssinica_sil, FontWeight.Normal),
+    Font(R.font.abyssinica_sil, FontWeight.Medium),
+    Font(R.font.abyssinica_sil, FontWeight.SemiBold),
+    Font(R.font.abyssinica_sil, FontWeight.Bold)
+)
+
 val EthiopicFontFamily = FontFamily(
     Font(R.font.ft_ethiopic, FontWeight.Normal),
     Font(R.font.ft_ethiopic, FontWeight.Medium),
@@ -44,7 +51,7 @@ val PlusJakartaSansFontFamily = FontFamily(
 
 fun buildTypographyForLanguage(languageCode: String): Typography {
     val displayFont = when (languageCode) {
-        "am" -> EthiopicFontFamily
+        "am" -> AbyssinicaSilFontFamily
         "ar" -> AlmaraiFontFamily
         else -> PlusJakartaSansFontFamily
     }

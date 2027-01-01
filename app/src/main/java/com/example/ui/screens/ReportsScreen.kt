@@ -142,6 +142,9 @@ fun ReportsScreen(
     var matchThreshold by remember(settings.matchThreshold) { mutableFloatStateOf(settings.matchThreshold) }
     var autoCapture by remember(settings.autoCaptureEnabled) { mutableStateOf(settings.autoCaptureEnabled) }
     var soundFeedback by remember(settings.feedbackSoundEnabled) { mutableStateOf(settings.feedbackSoundEnabled) }
+    var soundVolume by remember(settings.feedbackVolumePercent) { mutableFloatStateOf(settings.feedbackVolumePercent / 100f) }
+    var hapticsEnabled by remember(settings.hapticsEnabled) { mutableStateOf(settings.hapticsEnabled) }
+    var livenessEnabled by remember(settings.livenessCheckEnabled) { mutableStateOf(settings.livenessCheckEnabled) }
     var showPreview by remember { mutableStateOf(false) }
 
     var showSetPinDialog by remember { mutableStateOf(false) }
@@ -162,6 +165,9 @@ fun ReportsScreen(
         matchThreshold = settings.matchThreshold
         autoCapture = settings.autoCaptureEnabled
         soundFeedback = settings.feedbackSoundEnabled
+        soundVolume = settings.feedbackVolumePercent / 100f
+        hapticsEnabled = settings.hapticsEnabled
+        livenessEnabled = settings.livenessCheckEnabled
     }
 
     Box(
@@ -583,6 +589,28 @@ fun ReportsScreen(
                             Text(stringResource(R.string.label_sound_feedback_toggle), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                             Switch(checked = soundFeedback, onCheckedChange = { soundFeedback = it })
                         }
+                        if (soundFeedback) {
+                            val volPct = (soundVolume * 100f).roundToInt()
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(stringResource(R.string.label_sound_volume_slider, volPct), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                                Slider(
+                                    value = soundVolume,
+                                    onValueChange = { soundVolume = it },
+                                    valueRange = 0f..1f
+                                )
+                            }
+                        }
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.label_haptics_toggle), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                            Switch(checked = hapticsEnabled, onCheckedChange = { hapticsEnabled = it })
+                        }
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(stringResource(R.string.label_liveness_toggle), style = MaterialTheme.typography.bodyMedium)
+                                Text(stringResource(R.string.label_liveness_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Switch(checked = livenessEnabled, onCheckedChange = { livenessEnabled = it })
+                        }
 
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
@@ -608,7 +636,10 @@ fun ReportsScreen(
                                         managerPhone = managerPhone,
                                         matchThreshold = matchThreshold,
                                         autoCaptureEnabled = autoCapture,
-                                        feedbackSoundEnabled = soundFeedback
+                                        feedbackSoundEnabled = soundFeedback,
+                                        feedbackVolumePercent = (soundVolume * 100f).roundToInt(),
+                                        hapticsEnabled = hapticsEnabled,
+                                        livenessCheckEnabled = livenessEnabled
                                     )
                                 )
                             },

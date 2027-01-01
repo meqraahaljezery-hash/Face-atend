@@ -250,4 +250,19 @@
     <string name="cd_edit_period">ፈረቃ አርትዕ</string>
     <string name="cd_delete_period">ፈረቃ ሰርዝ</string>
     <string name="cd_pin_backspace">የመጨረሻውን አሃዝ አጥፋ</string>
+
+    <!-- Biometric Scanner, Quality, Liveness & Sound -->
+    <string name="scanner_quality_too_far">ወደ ካሜራው ትንሽ ይቅረቡ</string>
+    <string name="scanner_quality_angle_off">በቀጥታ ወደ ካሜራው ይመልከቱ</string>
+    <string name="scanner_quality_too_dark">ብርሃኑ ዝቅተኛ ነው — ብርሃን ይጨምሩ</string>
+    <string name="scanner_quality_too_bright">ብርሃኑ በጣም ጠንካራ ነው — አቅጣጫ ያስተካክሉ</string>
+    <string name="scanner_quality_blurry">ግልጽ ምስል ለማግኘት ትንሽ ይረጋጉ</string>
+    <string name="scanner_liveness_checking">ሕያው መገኘትን በማረጋገጥ ላይ…</string>
+    <string name="liveness_failed_title">የሕያውነት ማረጋገጫ አልተሳካም</string>
+    <string name="liveness_failed_desc">እባክዎ ምስል ወይም ስክሪን ሳይጠቀሙ በቀጥታ በካሜራው ፊት ቆመው በትንሹ ይንቀሳቀሱ ወይም ዓይንዎን ያርገብግቡ።</string>
+    <string name="label_sound_volume_slider">የፍተሻ ድምፅ መጠን: %1$d%%</string>
+    <string name="label_haptics_toggle">ቀላል የንዝረት ምልክት</string>
+    <string name="label_liveness_toggle">ቀላል የሕያውነት ፍተሻ (ጸረ-ማታለያ)</string>
+    <string name="label_liveness_hint">ፍተሻውን ሳያዘገይ የዓይን መርገብገብ እና ተፈጥሯዊ እንቅስቃሴን ይመረምራል</string>
+    <string name="cd_toggle_mute">ድምፅ አጥፋ / አብራ</string>
 </resources>

@@ -8,19 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-val CairoFontFamily = FontFamily(
-    Font(R.font.cairo, FontWeight.Normal),
-    Font(R.font.cairo, FontWeight.Medium),
-    Font(R.font.cairo, FontWeight.SemiBold),
-    Font(R.font.cairo, FontWeight.Bold)
-)
-
-val TajawalFontFamily = FontFamily(
-    Font(R.font.tajawal, FontWeight.Normal),
-    Font(R.font.tajawal, FontWeight.Medium),
-    Font(R.font.tajawal, FontWeight.Bold)
-)
-
 val AlmaraiFontFamily = FontFamily(
     Font(R.font.almarai, FontWeight.Normal),
     Font(R.font.almarai, FontWeight.Medium),
@@ -28,18 +15,18 @@ val AlmaraiFontFamily = FontFamily(
     Font(R.font.almarai, FontWeight.Bold)
 )
 
-val AbyssinicaSilFontFamily = FontFamily(
-    Font(R.font.abyssinica_sil, FontWeight.Normal),
-    Font(R.font.abyssinica_sil, FontWeight.Medium),
-    Font(R.font.abyssinica_sil, FontWeight.SemiBold),
-    Font(R.font.abyssinica_sil, FontWeight.Bold)
+val BelaBerekaFontFamily = FontFamily(
+    Font(R.font.bela_bereka, FontWeight.Normal),
+    Font(R.font.bela_bereka, FontWeight.Medium),
+    Font(R.font.bela_bereka, FontWeight.SemiBold),
+    Font(R.font.bela_bereka, FontWeight.Bold)
 )
 
-val EthiopicFontFamily = FontFamily(
-    Font(R.font.ft_ethiopic, FontWeight.Normal),
-    Font(R.font.ft_ethiopic, FontWeight.Medium),
-    Font(R.font.ft_ethiopic, FontWeight.SemiBold),
-    Font(R.font.ft_ethiopic, FontWeight.Bold)
+val AddisAbebaFontFamily = FontFamily(
+    Font(R.font.addis_abeba, FontWeight.Normal),
+    Font(R.font.addis_abeba, FontWeight.Medium),
+    Font(R.font.addis_abeba, FontWeight.SemiBold),
+    Font(R.font.addis_abeba, FontWeight.Bold)
 )
 
 val PlusJakartaSansFontFamily = FontFamily(
@@ -51,12 +38,12 @@ val PlusJakartaSansFontFamily = FontFamily(
 
 fun buildTypographyForLanguage(languageCode: String): Typography {
     val displayFont = when (languageCode) {
-        "am" -> AbyssinicaSilFontFamily
+        "am" -> BelaBerekaFontFamily
         "ar" -> AlmaraiFontFamily
         else -> PlusJakartaSansFontFamily
     }
     val bodyFont = when (languageCode) {
-        "am" -> EthiopicFontFamily
+        "am" -> AddisAbebaFontFamily
         "ar" -> AlmaraiFontFamily
         else -> PlusJakartaSansFontFamily
     }
